@@ -6353,6 +6353,8 @@
         </div>
 
     </div>
+
+    {{-- <script src="assets/js/custom/apps/ecommerce/sales/listing.js"></script> --}}
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script src="https://6valley.6amtech.com/public/assets/front-end/vendor/jquery/dist/jquery-2.2.4.min.js"></script>
     <script src="https://6valley.6amtech.com/public/assets/front-end/vendor/bootstrap/dist/js/bootstrap.bundle.min.js">

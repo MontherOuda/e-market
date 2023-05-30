@@ -437,13 +437,13 @@
                                 <div class="d-flex __seller-author align-items-center">
                                     <div>
                                         <img class="__img-60 img-circle"
-                                            src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f790349f7.png"
+                                            src="{{ $product->store->image_path }}"
                                             onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
                                             alt="">
                                     </div>
                                     <div class="ml-2 w-0 flex-grow">
                                         <h6>
-                                            Deluxe Online
+                                            {{ $product->store->name }}
                                         </h6>
                                         <span>Seller info</span>
                                     </div>
@@ -502,7 +502,7 @@
                                                 <span
                                                     style="color: #3b71de;font-weight: 700;
                                                         font-size: 26px;">
-                                                    8
+                                                    {{ $product->store->products->count() }}
                                                 </span><br>
                                                 <span class="__text-12px">
                                                     Products
@@ -514,7 +514,7 @@
                             </div>
                             <div class="col-12 mt-3">
                                 <div>
-                                    <a href="https://6valley.6amtech.com/shopView/1"
+                                    <a href="{{ route('front.sellers.show',$product->store->id) }}"
                                         class="w-100 d-block text-center">
                                         <button class="btn w-100 d-block text-center"
                                             style="background: #3b71de;color:#ffffff">
@@ -534,238 +534,56 @@
                         </div>
                     </div>
                     <div>
-                        <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                            onclick="location.href='https://6valley.6amtech.com/product/premium-business-presentation-file-tpQnva'">
-                            <div class="d-flex" style="position:absolute;z-index:2;">
-                                <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                    5%
-                                    Off
-                                </span>
-                            </div>
-                            <div class=" d-flex" style="">
-                                <div class=" d-flex align-items-center justify-content-center"
-                                    style="padding-left:14px;padding-top:14px;">
-                                    <div class="flash-deals-background-image" style="background: #3b71de10">
-                                        <img class="__img-125px"
-                                            src="https://6valley.6amtech.com/storage/app/public/product/thumbnail/2022-10-12-63465538d7aaa.png"
-                                            onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
-                                    </div>
+                        @foreach ($product->store->products()->take(4)->get() as $item)
+                            <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
+                                onclick="location.href='{{route('front.products.show',$item->id) }}'">
+                                <div class="d-flex" style="position:absolute;z-index:2;">
+                                    <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
+                                        5%
+                                        Off
+                                    </span>
                                 </div>
-                                <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
-                                    <div>
-                                        <div>
-                                            <span class="flash-product-title">
-                                                pdf Book best seller
-                                            </span>
-                                        </div>
-                                        <div class="flash-product-review">
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <label class="badge-style2">
-                                                ( 0 )
-                                            </label>
-                                        </div>
-                                        <div>
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $450.0
-                                            </strike>
-                                        </div>
-                                        <div class="flash-product-price">
-                                            $427.5
+                                <div class=" d-flex" style="">
+                                    <div class=" d-flex align-items-center justify-content-center"
+                                        style="padding-left:14px;padding-top:14px;">
+                                        <div class="flash-deals-background-image" style="background: #3b71de10">
+                                            <img class="__img-125px"
+                                                src="{{ $item->image_path }}"
+                                                onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                            onclick="location.href='https://6valley.6amtech.com/product/cooking-recipe-books-ctwCkl'">
-                            <div class="d-flex" style="position:absolute;z-index:2;">
-                                <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                    5%
-                                    Off
-                                </span>
-                            </div>
-                            <div class=" d-flex" style="">
-                                <div class=" d-flex align-items-center justify-content-center"
-                                    style="padding-left:14px;padding-top:14px;">
-                                    <div class="flash-deals-background-image" style="background: #3b71de10">
-                                        <img class="__img-125px"
-                                            src="https://6valley.6amtech.com/storage/app/public/product/thumbnail/2022-10-12-634655c9e7337.png"
-                                            onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
-                                    </div>
-                                </div>
-                                <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
-                                    <div>
+                                    <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
                                         <div>
-                                            <span class="flash-product-title">
-                                                Cooking Recipe Books
-                                            </span>
-                                        </div>
-                                        <div class="flash-product-review">
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <label class="badge-style2">
-                                                ( 0 )
-                                            </label>
-                                        </div>
-                                        <div>
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $500.0
-                                            </strike>
-                                        </div>
-                                        <div class="flash-product-price">
-                                            $475.0
+                                            <div>
+                                                <span class="flash-product-title">
+                                                    {{ $item->name }}
+                                                </span>
+                                            </div>
+                                            <div class="flash-product-review">
+                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+                                                <label class="badge-style2">
+                                                    ( 0 )
+                                                </label>
+                                            </div>
+                                            <div>
+                                                <strike style="font-size: 12px!important;color: #E96A6A!important;">
+                                                    $450.0
+                                                </strike>
+                                            </div>
+                                            <div class="flash-product-price">
+                                                ${{ $item->price }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                            onclick="location.href='https://6valley.6amtech.com/product/test-20-c1xeH7'">
-                            <div class="d-flex" style="position:absolute;z-index:2;">
-                                <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                    10%
-                                    Off
-                                </span>
-                            </div>
-                            <div class=" d-flex" style="">
-                                <div class=" d-flex align-items-center justify-content-center"
-                                    style="padding-left:14px;padding-top:14px;">
-                                    <div class="flash-deals-background-image" style="background: #3b71de10">
-                                        <img class="__img-125px"
-                                            src="https://6valley.6amtech.com/storage/app/public/product/thumbnail/2022-04-16-625a271b671e8.png"
-                                            onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
-                                    </div>
-                                </div>
-                                <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
-                                    <div>
-                                        <div>
-                                            <span class="flash-product-title">
-                                                London Beauty Soap Bar
-                                            </span>
-                                        </div>
-                                        <div class="flash-product-review">
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <label class="badge-style2">
-                                                ( 1 )
-                                            </label>
-                                        </div>
-                                        <div>
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $500.0
-                                            </strike>
-                                        </div>
-                                        <div class="flash-product-price">
-                                            $450.0
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                            onclick="location.href='https://6valley.6amtech.com/product/test-2-IoKmGU'">
-                            <div class="d-flex" style="position:absolute;z-index:2;">
-                                <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                    10%
-                                    Off
-                                </span>
-                            </div>
-                            <div class=" d-flex" style="">
-                                <div class=" d-flex align-items-center justify-content-center"
-                                    style="padding-left:14px;padding-top:14px;">
-                                    <div class="flash-deals-background-image" style="background: #3b71de10">
-                                        <img class="__img-125px"
-                                            src="https://6valley.6amtech.com/storage/app/public/product/thumbnail/2022-04-23-62640a15585e7.png"
-                                            onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
-                                    </div>
-                                </div>
-                                <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
-                                    <div>
-                                        <div>
-                                            <span class="flash-product-title">
-                                                Kids Wood Table and 4 Chair Set, Natural Table, Assorted Color
-                                                Chairs
-                                            </span>
-                                        </div>
-                                        <div class="flash-product-review">
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <label class="badge-style2">
-                                                ( 0 )
-                                            </label>
-                                        </div>
-                                        <div>
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $500.0
-                                            </strike>
-                                        </div>
-                                        <div class="flash-product-price">
-                                            $450.0
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                            onclick="location.href='https://6valley.6amtech.com/product/test-1-w3PUfR'">
-                            <div class="d-flex" style="position:absolute;z-index:2;">
-                                <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                    10%
-                                    Off
-                                </span>
-                            </div>
-                            <div class=" d-flex" style="">
-                                <div class=" d-flex align-items-center justify-content-center"
-                                    style="padding-left:14px;padding-top:14px;">
-                                    <div class="flash-deals-background-image" style="background: #3b71de10">
-                                        <img class="__img-125px"
-                                            src="https://6valley.6amtech.com/storage/app/public/product/thumbnail/2022-04-23-626362bcdbc49.png"
-                                            onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
-                                    </div>
-                                </div>
-                                <div class=" flash_deal_product_details pl-3 pr-3 pr-1 d-flex align-items-center">
-                                    <div>
-                                        <div>
-                                            <span class="flash-product-title">
-                                                The school of life - emotional baggage tote bag - canvas tote bag
-                                                (navy)
-                                            </span>
-                                        </div>
-                                        <div class="flash-product-review">
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <i class="sr-star czi-star-filled active"></i>
-                                            <label class="badge-style2">
-                                                ( 4 )
-                                            </label>
-                                        </div>
-                                        <div>
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $500.0
-                                            </strike>
-                                        </div>
-                                        <div class="flash-product-price">
-                                            $450.0
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
+ 
+                        
                     </div>
                 </div>
             </div>

@@ -1,19 +1,22 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Front;
 
-use App\Models\Cart;
-use App\Http\Requests\StoreCartRequest;
-use App\Http\Requests\UpdateCartRequest;
+use App\Http\Controllers\Controller;
+use App\Models\Store;
+use Illuminate\Http\Request;
 
-class CartController extends Controller
+class SellerController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        $stores = Store::all();
+        return view('Front.sellers.index',[
+            'stores' => $stores,
+        ]);
     }
 
     /**
@@ -27,7 +30,7 @@ class CartController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCartRequest $request)
+    public function store(Request $request)
     {
         //
     }
@@ -35,15 +38,19 @@ class CartController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Cart $cart)
+    public function show(string $id)
     {
-        //
+        $store = Store::findOrFail($id);
+
+        return view('Front.sellers.show',[
+            'store' => $store,
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Cart $cart)
+    public function edit(string $id)
     {
         //
     }
@@ -51,7 +58,7 @@ class CartController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateCartRequest $request, Cart $cart)
+    public function update(Request $request, string $id)
     {
         //
     }
@@ -59,7 +66,7 @@ class CartController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Cart $cart)
+    public function destroy(string $id)
     {
         //
     }

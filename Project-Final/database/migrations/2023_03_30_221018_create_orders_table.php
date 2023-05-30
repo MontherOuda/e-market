@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('number')->unique();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('store_id')->nullable()->constrained('stores')->nullOnDelete();
             $table->string('billing_firstname');
             $table->string('billing_lastname');
             $table->string('billing_email');

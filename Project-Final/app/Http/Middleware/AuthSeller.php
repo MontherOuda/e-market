@@ -15,11 +15,11 @@ class AuthSeller
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->guard('user')->check() && auth()->user()->type == 'seller') {
+        if (auth()->guard('user')->check() && auth()->user()->type == 'seller' || auth()->user()->type == 'admin' ) {
             return $next($request);
         }
     
-        return redirect('admin/auth/seller');
+        return redirect('admin/login');
 
         return $next($request);
     }

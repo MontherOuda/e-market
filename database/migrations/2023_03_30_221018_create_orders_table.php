@@ -38,8 +38,7 @@ return new class extends Migration
             $table->unsignedFloat('discount')->default(0);
             $table->unsignedFloat('total')->default(0);
 
-            $table->enum('status', ['new', 'processing', 'in-delivery', 'completed']);
-            // $table->enum('status', ['pending', 'processing', 'cancelled', 'shipped', 'delivered']);
+            $table->enum('status', ['Failed', 'Pending', 'Processing', 'Delivering','Completed']);
             $table->enum('payment_status', ['pending', 'paid', 'failed']);
             $table->timestamps();
 

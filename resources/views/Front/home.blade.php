@@ -604,113 +604,26 @@
                                     </div>
                                     <div class="seller-list-view-all">
                                         <a class="text-capitalize view-all-text"
-                                            href="https://6valley.6amtech.com/sellers">View all
+                                            href="{{ route('front.sellers.index') }}">View all
                                             <i class="czi-arrow-right ml-1 mr-n1"></i>
                                         </a>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
+                                    @foreach ($stores as $store)
+                                        
                                     <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/1">
+                                        <a href="{{ route('front.sellers.show',$store->id) }}">
                                             <div class="__img circle position-relative">
                                                 <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f790349f7.png">
+                                                    src="{{ $store->image_path }}">
                                             </div>
-                                            <p class="text-center small mt-2">Deluxe Online</p>
+                                            <p class="text-center small mt-2">{{ $store->name}}</p>
                                         </a>
                                     </div>
-    
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/2">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f6e190f4c.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Mart Morning</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/3">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f38e9ce54.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Wellness Fair</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/10">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-10-12-63463d0b9a0da.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Digital Seller</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/4">
-                                            <div class="__img circle position-relative">
-                                                <span class="temporary-closed">
-                                                    <small>Closed now</small>
-                                                </span>
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f30a58846.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Bicycle Shop</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/5">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f29f4a3bd.png">
-                                            </div>
-                                            <p class="text-center small mt-2">KR Fashion</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/6">
-                                            <div class="__img circle position-relative">
-                                                <span class="temporary-closed">
-                                                    <small>Closed now</small>
-                                                </span>
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f23c79774.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Country Fair</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/7">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f1feb5be0.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Morning Mart</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/8">
-                                            <div class="__img circle position-relative">
-                                                <span class="temporary-closed">
-                                                    <small>Closed now</small>
-                                                </span>
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-21-6260f140b5c50.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Royal Crown</p>
-                                        </a>
-                                    </div>
-                                    <div class="__m-5px __cate-item">
-                                        <a href="https://6valley.6amtech.com/shopView/9">
-                                            <div class="__img circle position-relative">
-                                                <img onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/shop/2022-04-23-626405e4d6205.png">
-                                            </div>
-                                            <p class="text-center small mt-2">Super Store On...</p>
-                                        </a>
-                                    </div>
-                                </div>
+                                    @endforeach
+
+                                 </div>
                             </div>
                         </div>
                     </div>

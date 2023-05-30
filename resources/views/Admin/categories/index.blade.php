@@ -193,6 +193,7 @@
                                 </th>
                                 <th class="min-w-250px">Category</th>
                                 <th class="min-w-150px">Category Type</th>
+                                <th class="min-w-150px">Status</th>
                                 <th class="text-end min-w-70px">Actions</th>
                             </tr>
                             <!--end::Table row-->
@@ -237,6 +238,11 @@
                                     <td>
                                         <!--begin::Badges-->
                                         <div @class(['badge', 'badge-light-primary' => $category->parent_category->name == 'Not Found','badge-light-success' => $category->parent_category->name !== 'Not Found' ])>{{ $category->parent_category->name}}</div>
+                                        <!--end::Badges-->
+                                    </td>
+                                    <td>
+                                        <!--begin::Badges-->
+                                        <div @class(['badge', 'badge-light-success' => $category->status == 'active','badge-light-danger' => $category->status == 'inactive' ])>{{ $category->status}}</div>
                                         <!--end::Badges-->
                                     </td>
                                     <!--end::Type=-->

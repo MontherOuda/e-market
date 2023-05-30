@@ -26,6 +26,7 @@ class Product extends Model
             if (strpos($this->image, 'http') === 0) {
                 return $this->image;
             }
+            return asset('storage/' . $this->image);
             return Storage::url($this->image)  ;
         }
 
@@ -43,5 +44,10 @@ class Product extends Model
         return $this->hasMany(Wishlist::class);
     }
     
+    public function store()
+    {
+        return $this->belongsTo(Store::class);
+    }
+
 
 }

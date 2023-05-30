@@ -52,12 +52,12 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
+    public function show(string $status)
     {
-        //
+        $categories = Category::where('status',$status)->get();
+        return view('Admin.categories.index',[
+            'categories' => $categories ,
+        ]);
     }
 
     /**

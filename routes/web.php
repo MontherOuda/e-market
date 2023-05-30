@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Front\AuthController;
+use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\HomeController;
-use App\Http\Controllers\Front\ProductsController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\SellerController;
+use App\Http\Middleware\AuthAdmin;
+use App\Http\Middleware\AuthSeller;
 use App\Http\Middleware\AuthUser;
 use Illuminate\Support\Facades\Route;
 
@@ -29,15 +34,17 @@ use Illuminate\Support\Facades\Route;
  
 
  
-// Route::get('/product/{id}',[HomeController::class,'show'])->name('category.show');
 
-Route::get('front/login/user',[AuthController::class,'showlogin'])->name('front.login.user');
-Route::post('front/login/user',[AuthController::class,'login']);
-Route::get('front/register/user',[AuthController::class,'showRegister'])->name('front.register.user');
-Route::post('front/register/user',[AuthController::class,'register']);
-Route::get('front/logout/user',[AuthController::class,'logout'])->name('front.logout.user');
+/**
+ * routes Front 
+ */
 
-// Route::view('front/auth/user','Front.auth.login')->name('auth.user');
+Route::get('front/login/user',[App\Http\Controllers\Front\AuthController::class,'showlogin'])->name('front.login.user');
+Route::post('front/login/user',[App\Http\Controllers\Front\AuthController::class,'login']);
+Route::get('front/register/user',[App\Http\Controllers\Front\AuthController::class,'showRegister'])->name('front.register.user');
+Route::post('front/register/user',[App\Http\Controllers\Front\AuthController::class,'register']);
+Route::get('front/logout/user',[App\Http\Controllers\Front\AuthController::class,'logout'])->name('front.logout.user');
+
 Route::group([
     'prefix' => 'front',
     'as' => 'front.'
@@ -53,19 +60,31 @@ Route::group([
     Route::resource('profiles',App\Http\Controllers\Front\ProfileController::class);
     Route::resource('orders',App\Http\Controllers\Front\OrderController::class);
     Route::resource('wishlist',App\Http\Controllers\Front\WishlistController::class);
+    Route::resource('sellers',App\Http\Controllers\Front\SellerController::class);
 });
 
 
 
-Route::resources([
-    'products' => ProductController::class,
-    'categories' => CategoryController::class,
-    // 'roles' => RolesController::class, 
-    // 'users' => UsersController::class,
-    // 'admins' => AdminsController::class,
-]);
+
+/**
+ * routes Admin 
+ */
+
+Route::get('admin/login/',[AuthController::class,'showlogin'])->name('admin.login');
+Route::post('admin/login',[AuthController::class,'login']);
+Route::get('admin/register',[AuthController::class,'showRegister'])->name('admin.register');
+Route::post('admin/register',[AuthController::class,'register']);
+Route::get('admin/logout',[AuthController::class,'logout'])->name('admin.logout');
+
+Route::middleware([AuthAdmin::class])->group(function () {
+    Route::resources([
+        'products' => ProductController::class,
+        'categories' => CategoryController::class,
+        'orders' => OrderController::class,
+        'customers' => CustomerController::class,
+        'sellers' => SellerController::class,
+        'dashboards' => DashboardController::class
+    ]);
+});
 
 
- 
-
-// Route::resource()

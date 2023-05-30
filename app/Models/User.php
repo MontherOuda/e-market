@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -50,5 +51,33 @@ class User extends Authenticatable
     {
         return $this->hasMany(Wishlist::class);
     }
+
+    public function getImagePathAttribute()
+    {
+        if ($this->image) {
+            if (strpos($this->image, 'http') === 0) {
+                return $this->image;
+            }
+            return asset('storage/' . $this->image);
+            return Storage::url($this->image)  ;
+        }
+
+        return asset('images/default-image.jpg');
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'user_id', 'id');
+    }
+
+    public function store()
+    {
+        return $this->hasOne(Store::class,'user_id','id');
+    }
+
+
+    
+
+
 
 }

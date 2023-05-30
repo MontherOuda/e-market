@@ -18,8 +18,10 @@ return new class extends Migration
             $table->string('logo_image')->nullable();
             $table->string('cover_image')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
-            $table->softDeletes();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
 
+            $table->softDeletes();
+ 
             $table->timestamps();
         });
     }

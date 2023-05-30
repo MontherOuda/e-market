@@ -7,7 +7,10 @@ use App\Models\Product;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
+use App\Models\Store;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
+
 
 class ProductController extends Controller
 {
@@ -16,9 +19,17 @@ class ProductController extends Controller
      */
     public function index()
     {
-        // dd(Product::all());
+        if (Auth::user()->type == "seller") {
+            $seller = Auth::user();
+            $store = Store::where('user_id', $seller->id)->first();
+            $products = Product::where('store_id',$store->id)->get();
+        }
+        if (Auth::user()->type == "admin") {
+            $products = Product::all();
+        }
+
         return view('Admin.products.index',[
-            'products' => Product::all(),
+            'products' => $products
         ]);
     }
 
@@ -76,9 +87,20 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Product $product)
+    public function show(string $status)
     {
-        //
+        if (Auth::user()->type == "seller") {
+            $seller = Auth::user();
+            $store = Store::where('user_id', $seller->id)->first();
+            $products = Product::where('store_id',$store->id)->where('status',$status)->get();
+        }
+        if (Auth::user()->type == "admin") {
+            $products = Product::where('status',$status)->get();
+        }
+
+        return view('Admin.products.index',[
+            'products' => $products ,
+        ]);
     }
 
     /**

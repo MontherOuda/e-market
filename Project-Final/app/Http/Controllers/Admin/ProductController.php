@@ -78,8 +78,17 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        
     }
+
+    public function search()
+    {
+        dd(555555);
+        // $query = $request->input('query');
+        // $users = User::where('name', 'like', "%$query%")->get();
+        // return view('users.search', ['users' => $users]);
+    }
+
 
     /**
      * Show the form for editing the specified resource.

@@ -15,11 +15,11 @@ class AuthAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->guard('user')->check() && auth()->user()->type == 'admin') {
+        if (auth()->guard('user')->check() && auth()->user()->type == 'seller' || auth()->user()->type == 'admin' ) {
             return $next($request);
         }
     
-        return redirect('front/auth/admin');
+        return redirect('admin/login');
 
         return $next($request);
     }
