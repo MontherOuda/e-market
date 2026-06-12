@@ -6,4 +6,4 @@
                                 </span>
                                 <i class="navbar-tool-icon fa fa-heart-o"></i>
                             </a>
-                        </div>
+        </div>

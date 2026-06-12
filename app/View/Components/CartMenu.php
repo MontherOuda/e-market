@@ -28,7 +28,7 @@ class CartMenu extends Component
 
         $this->cart = Cart::where('cookie_id','=', $cookie_id)->get();
         $this->total = $this->cart->sum(function($item) {
-            return $item->quantity * $item->product->price  ;
+            // return $item->quantity * $item->product->price  ;
         });
     }
 

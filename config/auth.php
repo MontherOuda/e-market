@@ -39,6 +39,8 @@ return [
         'user' => [
             'driver' => 'session',
             'provider' => 'users',
+ 
+    
         ],
         'admin' => [
             'driver' => 'session',
@@ -76,7 +78,7 @@ return [
         ],
 
         
-        // 'users' => [ت
+        // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',
         // ],

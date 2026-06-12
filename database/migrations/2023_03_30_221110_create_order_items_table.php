@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained('products');
             $table->string('product_name');
             $table->unsignedSmallInteger('quantity');
-            $table->unsignedFloat('price');
-
+            $table->decimal('price', 10, 2)->default(0);
+            
             $table->unique(['order_id', 'product_id']);
         });
     }

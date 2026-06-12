@@ -14,7 +14,7 @@
             </div>
             <div class="col-md-12 mt-2 rtl" style=" text-align: left;">
                 <a class="openbtn-tab __text-20px font-semibold" onclick="openNav()">
-                    <div style="text-align: left" class="for-tab-display"> ☰ Categories</div>
+                    <div style="text-align: left" class="for-tab-display"> ☰ {{ __('Categories')}}</div>
                 </a>
             </div>
             <div class="col-lg-12 rtl" style="text-align: left;">
@@ -35,17 +35,17 @@
                                 </span>
                                 <div class="ml-4">
                                     <div>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star active __color-fea569"></i>
-                                        (<span class="ml-1">4.5</span>)
+                                        <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                        <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                        <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                        <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                        <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                                            (<span class="ml-1">4.5</span>)
                                     </div>
                                     <div class="d-flex __text-12px">
-                                        <span>2 Reviews </span>
+                                        <span>{{ $StoreCountRation }}  {{__('  Reviews')}}</span>
                                         <span class="__inline-69"></span>
-                                        <span>{{ $store->orders->count() }} Orders</span>
+                                        <span>{{ $store->orders->count() }} {{ __('Orders')}}</span>
                                     </div>
                                 </div>
                             </div>
@@ -56,7 +56,7 @@
                                     <a href="https://6valley.6amtech.com/customer/auth/login"
                                         class="btn btn-block __inline-70">
                                         <i class="fa fa-envelope" aria-hidden="true"></i>
-                                        Chat with seller
+                                        {{ __('Chat with seller')}}
                                     </a>
                                 </div>
                             </div>
@@ -68,7 +68,7 @@
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
                             <div class="card-header">
-                                Write something
+                                {{ __('Write something')}}
                             </div>
                             <div class="modal-body">
                                 <form action="https://6valley.6amtech.com/messages-store" method="post" id="chat-form">
@@ -78,14 +78,14 @@
                                     <input value="2}" name="seller_id" hidden>
                                     <textarea name="message" class="form-control" required></textarea>
                                     <br>
-                                    <button class="btn btn--primary text-white">Send</button>
+                                    <button class="btn btn--primary text-white">{{ __('Send')}}</button>
                                 </form>
                             </div>
                             <div class="card-footer justify-content-between d-flex flex-wrap">
                                 <a href="https://6valley.6amtech.com/chat/seller" class="btn btn--primary">
-                                    Go to Chatbox
+                                    {{ __('Go to Chatbox')}}
                                 </a>
-                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close')}}
                                 </button>
                             </div>
                         </div>
@@ -104,231 +104,48 @@
                             <div class="widget widget-categories mb-4 ">
                                 <div>
                                     <div class="d-inline">
-                                        <h3 class="widget-title font-bold __text-18px d-inline">Categories</h3>
+                                        <h3 class="widget-title font-bold __text-18px d-inline">{{ __('Categories')}}</h3>
                                     </div>
                                 </div>
                                 <div class="accordion mt-2" id="shop-categories">
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-04-13-62566ccdee31c.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=28'">
-                                                    Home, Pet &amp; Appliances
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-28').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-28" style="display: none">
-                                        </div>
-                                    </div>
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-10-12-6346607082fe7.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=34'">
-                                                    eBook
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-34').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                +
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-34" style="display: none">
-                                            <div class=" for-hover-lable card-header p-1 flex-between">
-                                                <label class="cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=36'">
-                                                    Cooking Recipe
-                                                </label>
-                                                <strong class="pull-right cursor-pointer"
-                                                    onclick="$('#collapse-36').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                </strong>
-                                            </div>
-                                            <div class="card-body ml-2" id="collapse-36" style="display: none">
-                                            </div>
-                                            <div class=" for-hover-lable card-header p-1 flex-between">
-                                                <label class="cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=35'">
-                                                    Story Book
-                                                </label>
-                                                <strong class="pull-right cursor-pointer"
-                                                    onclick="$('#collapse-35').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                    +
-                                                </strong>
-                                            </div>
-                                            <div class="card-body ml-2" id="collapse-35" style="display: none">
-                                                <div class="card-header p-1 flex-between">
-                                                    <label class="for-hover-lable cursor-pointer"
-                                                        onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=37'">
-                                                        Comic Book
+                                    @foreach ($categoriesWithProducts as $category)
+                                        <div class="card __inline-71">
+                                            <div class="card-header p-1 flex-between">
+                                                <div class="d-flex ">
+                                                    <img class="__inline-72 mr-2"
+                                                        onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
+                                                        src="{{ $category->image_path }}">
+                                                    <label class="for-hover-lable cursor-pointer">
+                                                        {{-- onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=28'" --}}
+                                                        {{ $category->name }}
                                                     </label>
                                                 </div>
-                                                <div class="card-header p-1 flex-between">
-                                                    <label class="for-hover-lable cursor-pointer"
-                                                        onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=38'">
-                                                        Biography
-                                                    </label>
-                                                </div>
+
+
+                                            </div>
+                                            <div class="card-body ml-2" id="collapse-28" style="display: none">
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-10-12-63467e98db3b4.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=39'">
-                                                    Applications
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-39').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-39" style="display: none">
-                                        </div>
-                                    </div>
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-04-13-62566b4deaba6.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=11'">
-                                                    Women&#039;s fashion
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-11').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                +
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-11" style="display: none">
-                                            <div class=" for-hover-lable card-header p-1 flex-between">
-                                                <label class="cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=18'">
-                                                    Dress
-                                                </label>
-                                                <strong class="pull-right cursor-pointer"
-                                                    onclick="$('#collapse-18').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                </strong>
-                                            </div>
-                                            <div class="card-body ml-2" id="collapse-18" style="display: none">
-                                            </div>
-                                            <div class=" for-hover-lable card-header p-1 flex-between">
-                                                <label class="cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=17'">
-                                                    Shoes
-                                                </label>
-                                                <strong class="pull-right cursor-pointer"
-                                                    onclick="$('#collapse-17').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                                    +
-                                                </strong>
-                                            </div>
-                                            <div class="card-body ml-2" id="collapse-17" style="display: none">
-                                                <div class="card-header p-1 flex-between">
-                                                    <label class="for-hover-lable cursor-pointer"
-                                                        onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=21'">
-                                                        regular wear
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-04-13-62566b6cd3e60.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=12'">
-                                                    Men&#039;s fashion
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-12').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-12" style="display: none">
-                                        </div>
-                                    </div>
-                                    <div class="card __inline-71">
-                                        <div class="card-header p-1 flex-between">
-                                            <div class="d-flex ">
-                                                <img class="__inline-72 mr-2"
-                                                    onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
-                                                    src="https://6valley.6amtech.com/storage/app/public/category/2022-04-13-62566bd73a8d3.png">
-                                                <label class="for-hover-lable cursor-pointer"
-                                                    onclick="location.href='https://6valley.6amtech.com/shopView/2?category_id=13'">
-                                                    Outdoor Fun &amp; Sports
-                                                </label>
-                                            </div>
-                                            <strong class="pull-right for-brand-hover cursor-pointer"
-                                                onclick="$('#collapse-13').toggle(400);if($(this).hasClass('active')){
-                                                    $(this).removeClass('active');
-                                                    $(this).text('+')
-                                                }else {$(this).addClass('active');
-                                                    $(this).text('-')}">
-                                            </strong>
-                                        </div>
-                                        <div class="card-body ml-2" id="collapse-13" style="display: none">
-                                        </div>
-                                    </div>
+
+                                        {{-- @if ($category->child_category && $category->child_category[0]->parent_id == $category->id)
+                                            {{$category->child_category}}
+                                        @endif --}}
+
+
+                                    @endforeach
+
+
+
+
+
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </aside>
             </div>
-            <div id="mySidepanel" class="sidepanel" style="text-align: right:auto; left:0;">
+            {{-- <div id="mySidepanel" class="sidepanel" style="text-align: right:auto; left:0;">
                 <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
                 <div class="cz-sidebar-body">
                     <div class="widget widget-categories mb-4 pb-4 border-bottom">
@@ -486,7 +303,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> --}}
             <div class="col-lg-9 product-div">
                 <div class="row d-flex justify-content-end">
                     <div class="col-lg-4 col-md-6 col-sm-12 col-12 pt-2 __dir-ltr">
@@ -507,86 +324,19 @@
                 </div>
 
                 <div class="row" id="ajax-products">
-   
 
 
-                    @foreach ($store->products as $product)
-                    <div class=" col-lg-2 col-md-3 col-sm-4 col-6 col-lg-3 col-md-4 col-sm-4 col-6 mb-2 p-2">
-                        <div class="product-single-hover">
-                            <div class="overflow-hidden position-relative">
-                                <div class=" inline_product clickable d-flex justify-content-center"
-                                    style="cursor: pointer;background:#3b71de10;border-radius: 5px 5px 0px 0px;">
-                                    <div class="d-flex" style="left:8px;top:8px;">
-                                        <span class="for-discoutn-value p-1 pl-2 pr-2">
-                                            5%
-                                            Off
-                                        </span>
-                                    </div>
-                                    <div class="d-flex d-block">
-                                        <a
-                                            href="{{route('front.products.show',$product->id) }}">
-                                            <img src="{{ $product->image_path }}"
-                                                onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'">
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="single-product-details">
-                                    <div class="text-left pl-3">
-                                        <a
-                                            href="{{route('front.products.show',$product->id) }}">
-                                            @if(strlen($product->name) > 20)
-                                            {{ str_limit($product->name, 20, '...') }}
-                                            @else 
-                                                {{ $product->name }}
-                                            @endif
 
-                                        </a>
-                                    </div>
-                                    <div class="rating-show justify-content-between text-center">
-                                        <span class="d-inline-block font-size-sm text-body">
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                            <label class="badge-style">( 0 )</label>
-                                        </span>
-                                    </div>
-                                    <div class="justify-content-between text-center">
-                                        <div class="product-price text-center">
-                                            <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                $5,000.0
-                                            </strike><br>
-                                            <span class="text-accent">
-                                                {{ $product->price }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="text-center quick-view">
-                                    <a class="btn btn--primary btn-sm"
-                                        style="margin-top:0px;padding-top:5px;padding-bottom:5px;padding-left:10px;padding-right:10px;"
-                                        href="{{route('front.products.show',$product->id) }}"  >
-                                        <i class="czi-eye align-middle mr-1"></i>
-                                        Quick View
-                                    </a>
-                                </div>
-                            </div>
+                    @foreach ($products  as $product)
+                        <div class=" col-lg-2 col-md-3 col-sm-4 col-6 col-lg-3 col-md-4 col-sm-4 col-6 mb-2 p-2">
+                            <x-product-card :product="$product" />
                         </div>
-                    </div>
                     @endforeach
-
-
-
-
-
-
-                     <div class="col-12">
-                        <nav class="d-flex justify-content-between pt-2" aria-label="Page navigation"
-                            id="paginator-ajax">
-                        </nav>
+                    <div class="col-12">
+                        <nav class="d-flex justify-content-between pt-2" aria-label="Page navigation" id="paginator-ajax"> </nav>
                     </div>
-                </div>
+                </div>{{ $products->links() }}
+
             </div>
         </div>
     </div>

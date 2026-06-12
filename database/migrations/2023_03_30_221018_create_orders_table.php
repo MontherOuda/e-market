@@ -34,9 +34,10 @@ return new class extends Migration
             $table->string('shipping_postalcode')->nullable();
             $table->char('shipping_country', 2)->nullable();
 
-            $table->unsignedFloat('tax')->default(0);
-            $table->unsignedFloat('discount')->default(0);
-            $table->unsignedFloat('total')->default(0);
+
+            $table->decimal('tax', 10, 2)->default(0);
+            $table->decimal('discount', 10, 2)->default(0);
+            $table->decimal('total', 10, 2)->default(0);
 
             $table->enum('status', ['Failed', 'Pending', 'Processing', 'Delivering','Completed']);
             $table->enum('payment_status', ['pending', 'paid', 'failed']);

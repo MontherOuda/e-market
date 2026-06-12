@@ -18,7 +18,7 @@ class AuthUser
         if (auth()->guard('user')->check() && auth()->user()->type == 'user') {
             return $next($request);
         }
-        return redirect('front/login/user');
+        return redirect('/login');
     
         return $next($request);
     }

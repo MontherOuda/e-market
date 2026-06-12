@@ -290,38 +290,17 @@ var KTAppEcommerceSaveProduct = function () {
                             }
                         }
                     },
-                    'sku': {
+                    'category_id': {
                         validators: {
                             notEmpty: {
-                                message: 'SKU is required'
-                            }
-                        }
-                    },
-                    'sku': {
-                        validators: {
-                            notEmpty: {
-                                message: 'Product barcode is required'
-                            }
-                        }
-                    },
-                    'shelf': {
-                        validators: {
-                            notEmpty: {
-                                message: 'Shelf quantity is required'
+                                message: 'Category is required'
                             }
                         }
                     },
                     'price': {
                         validators: {
                             notEmpty: {
-                                message: 'Product base price is required'
-                            }
-                        }
-                    },
-                    'tax': {
-                        validators: {
-                            notEmpty: {
-                                message: 'Product tax class is required'
+                                message: 'Product price is required'
                             }
                         }
                     }
@@ -344,35 +323,8 @@ var KTAppEcommerceSaveProduct = function () {
             // Validate form before submit
             if (validator) {
                 validator.validate().then(function (status) {
-                    console.log('validated!');
-
                     if (status == 'Valid') {
-                        submitButton.setAttribute('data-kt-indicator', 'on');
-
-                        // Disable submit button whilst loading
-                        submitButton.disabled = true;
-
-                        setTimeout(function () {
-                            submitButton.removeAttribute('data-kt-indicator');
-
-                            Swal.fire({
-                                text: "Form has been successfully submitted!",
-                                icon: "success",
-                                buttonsStyling: false,
-                                confirmButtonText: "Ok, got it!",
-                                customClass: {
-                                    confirmButton: "btn btn-primary"
-                                }
-                            }).then(function (result) {
-                                if (result.isConfirmed) {
-                                    // Enable submit button after loading
-                                    submitButton.disabled = false;
-
-                                    // Redirect to customers list page
-                                    window.location = form.getAttribute("data-kt-redirect");
-                                }
-                            });
-                        }, 2000);
+                        form.submit();
                     } else {
                         Swal.fire({
                             html: "Sorry, looks like there are some errors detected, please try again. <br/><br/>Please note that there may be errors in the <strong>General</strong> or <strong>Advanced</strong> tabs",

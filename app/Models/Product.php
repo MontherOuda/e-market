@@ -30,7 +30,7 @@ class Product extends Model
             return Storage::url($this->image)  ;
         }
 
-        return asset('images/default-image.jpg');
+        return asset('Admin/assets/media/svg/files/blank-image.svg');
     }
 
         // permalink
@@ -47,6 +47,26 @@ class Product extends Model
     public function store()
     {
         return $this->belongsTo(Store::class);
+    }
+
+    public function hasUserRated(User $user)
+    {
+        return $this->ratings()->where('user_id', $user->id)->exists();
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(ProductRating::class);
+    }
+
+    public function averageRating()
+    {
+        return $this->ratings()->avg('rating');
+    }
+
+    public function countRatings()
+    {
+        return $this->ratings()->count();
     }
 
 

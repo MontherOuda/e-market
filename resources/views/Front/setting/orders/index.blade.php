@@ -1,14 +1,14 @@
 <x-menu-setting>
     <x-slot:header>
         <div class="container text-center">
-            <h3 class="headerTitle my-3">My order</h3>
+            <h3 class="headerTitle my-3">{{ __('My order')}}</h3>
         </div>
 
     </x-slot:header>
     @if ($errors->any())
         <div class="alert alert-danger alert-dismissible">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
-            <h5><i class="icon fas fa-ban"></i> Alert!</h5>
+            <h5><i class="icon fas fa-ban"></i> {{ __('Alert')}}!</h5>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -26,20 +26,20 @@
                         <thead class="thead-light">
                             <tr>
                                 <td class="tdBorder">
-                                    <div class="py-2"><span class="d-block spandHeadO ">Order ID</span></div>
+                                    <div class="py-2"><span class="d-block spandHeadO ">{{ __('Order ID')}}</span></div>
                                 </td>
                                 <td class="tdBorder orderDate">
-                                    <div class="py-2"><span class="d-block spandHeadO">Order Date</span>
+                                    <div class="py-2"><span class="d-block spandHeadO">{{ __('Order Date')}}</span>
                                     </div>
                                 </td>
                                 <td class="tdBorder">
-                                    <div class="py-2"><span class="d-block spandHeadO"> Status</span></div>
+                                    <div class="py-2"><span class="d-block spandHeadO"> {{ __('Status')}}</span></div>
                                 </td>
                                 <td class="tdBorder">
-                                    <div class="py-2"><span class="d-block spandHeadO"> Total</span></div>
+                                    <div class="py-2"><span class="d-block spandHeadO"> {{ __('Total')}}</span></div>
                                 </td>
                                 <td class="tdBorder">
-                                    <div class="py-2"><span class="d-block spandHeadO"> Action</span></div>
+                                    <div class="py-2"><span class="d-block spandHeadO"> {{ __('Action')}}</span></div>
                                 </td>
                             </tr>
                         </thead>

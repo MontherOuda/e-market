@@ -115,7 +115,7 @@
      <div class="card __card cart_information mb-3">
         <div class="card-header">
             <b>
-                <span>Shop name : </span>
+                <span>{{ __('Shop name')}} : </span>
                 <a href="https://6valley.6amtech.com/shopView/0">6valley</a>
             </b>
         </div>
@@ -126,11 +126,11 @@
                                 <thead class="thead-light">
                                     <tr class="">
                                         <th class="font-weight-bold __w-5p">SL#</th>
-                                        <th class="font-weight-bold __w-30p">Product details</th>
-                                        <th class="font-weight-bold __w-15p">Unit price</th>
-                                        <th class="font-weight-bold __w-15p">Qty</th>
-                                        <th class="font-weight-bold __w-15p">Price</th>
-                                        <th class="font-weight-bold __w-15p">Shipping cost </th>
+                                        <th class="font-weight-bold __w-30p">{{ __('Product details')}}</th>
+                                        <th class="font-weight-bold __w-15p">{{ __('Unit price')}}</th>
+                                        <th class="font-weight-bold __w-15p">{{ __('Qty')}}</th>
+                                        <th class="font-weight-bold __w-15p">{{ __('Price')}}</th>
+
                                         <th class="font-weight-bold __w-5p"></th>
                                     </tr>
                                 </thead>
@@ -156,11 +156,11 @@
                                             <div class="d-flex">
                                                 <div class="text-muted mr-2">
                                                     <span class="mr-2 __text-12px">
-                                                        color : Amethyst</span>
+                                                        {{ __('color : Amethyst')}}</span>
                                                 </div>
                                                 <div class="text-muted mr-2">
                                                     <span class="mr-2 __text-12px">
-                                                        size : s</span>
+                                                        {{ __('size')}} : s</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -179,12 +179,11 @@
                                         </td>
                                         <td>
                                             <div>
-                                                {{ $item->quantity * $item->product->price     }}
+                                                 <x-currency amount="{{ $item->quantity * $item->product->price}}" />
                                             </div>
                                         </td>
-                                        <td>
-                                            $100.0
-                                        </td>
+
+
                                         <td>
                                             <form action="{{ route('front.cart.destroy',$item->id)}}" method="post">
                                                 @csrf
@@ -193,16 +192,16 @@
                                                 background: transparent;" type="submit"><i style="color: red" class="fa-solid fa-circle-xmark"></i></button>
                                             </form>
 
-                                            
+
                                         </td>
                                     </tr>
-                  
+
                                  @endforeach
-   
+
                     </tbody>
             </table>
         </div>
-        
+
     </div>
 
 
@@ -338,7 +337,7 @@
                                 </tbody>
                         </table>
                     </div>
-                    
+
                 </div>
 
 
@@ -484,8 +483,8 @@
         <div class="form-group">
             <div class="row">
                 <div class="col-12">
-                    <label for="phoneLabel" class="form-label input-label">Order note <span
-                            class="input-label-secondary">(Optional)</span></label>
+                    <label for="phoneLabel" class="form-label input-label">{{ __('Order note')}} <span
+                            class="input-label-secondary">({{ __('Optional')}})</span></label>
                     <textarea class="form-control w-100" id="order_note" name="order_note"></textarea>
                 </div>
             </div>
@@ -493,10 +492,10 @@
     </form>
     <div class="d-flex btn-full-max-sm align-items-center __gap-6px flex-wrap justify-content-between">
         <a href="https://6valley.6amtech.com" class="btn btn--primary">
-            <i class="fa fa-backward px-1"></i> Continue shopping
+            <i class="fa fa-backward px-1"></i> {{ __('Continue shopping')}}
         </a>
         <a onclick="checkout()" class="btn btn--primary pull-right">
-            Checkout
+            {{ __('Checkout')}}
             <i class="fa fa-forward px-1"></i>
         </a>
     </div>
@@ -523,27 +522,27 @@
         <div class="__cart-total">
             <div class="cart_total">
                 <div class="d-flex justify-content-between">
-                    <span class="cart_title">Sub total</span>
+                    <span class="cart_title">{{ __('Sub total')}}</span>
                     <span class="cart_value">
-                        $5,550.0
+                        <x-currency :amount="$total" />
                     </span>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <span class="cart_title">Tax</span>
+                    <span class="cart_title">{{ __('Tax')}}</span>
                     <span class="cart_value">
-                        $277.5
+                        <x-currency :amount="0" />
                     </span>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <span class="cart_title">Shipping</span>
+                    <span class="cart_title">{{ __('Shipping')}}</span>
                     <span class="cart_value">
-                        $110.0
+                        <x-currency :amount="0" />
                     </span>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <span class="cart_title">Discount on product</span>
+                    <span class="cart_title">{{ __('Discount on product')}}</span>
                     <span class="cart_value">
-                        - $555.0
+                        <x-currency :amount="0" />
                     </span>
                 </div>
                 <div class="pt-2">
@@ -552,17 +551,17 @@
                         <div class="form-group">
                             <input class="form-control input_code" type="text" name="code"
                                 placeholder="Coupon code" required>
-                            <div class="invalid-feedback">Please provide coupon code</div>
+                            <div class="invalid-feedback">{{ __('Please provide coupon code')}}</div>
                         </div>
-                        <button class="btn btn--primary btn-block" type="button" onclick="couponCode()">Apply code
+                        <button class="btn btn--primary btn-block" type="button" onclick="couponCode()">{{ __('Apply code')}}
                         </button>
                     </form>
                 </div>
                 <hr class="mt-2 mb-2">
                 <div class="d-flex justify-content-between">
-                    <span class="cart_title">Total</span>
+                    <span class="cart_title">{{ __('Total')}}</span>
                     <span class="cart_value">
-                        $5,382.5
+                        <x-currency :amount="$total" />
                     </span>
                 </div>
             </div>
@@ -571,22 +570,22 @@
                     <div class="col-md-3 p-0 text-center mobile-padding">
                         <img class="order-summery-footer-image"
                             src="https://6valley.6amtech.com/public/assets/front-end/png/delivery.png" alt="">
-                        <div class="deal-title">3 Days free delivery </div>
+                        <div class="deal-title">{{ __('3 Days free delivery')}}} </div>
                     </div>
                     <div class="col-md-3 p-0 text-center">
                         <img class="order-summery-footer-image"
                             src="https://6valley.6amtech.com/public/assets/front-end/png/money.png" alt="">
-                        <div class="deal-title">Money back guarantee</div>
+                        <div class="deal-title">{{ __('Money back guarantee')}}}</div>
                     </div>
                     <div class="col-md-3 p-0 text-center">
                         <img class="order-summery-footer-image"
                             src="https://6valley.6amtech.com/public/assets/front-end/png/Genuine.png" alt="">
-                        <div class="deal-title">100% Genuine Product</div>
+                        <div class="deal-title">{{ __('100% Genuine Product')}}}</div>
                     </div>
                     <div class="col-md-3 p-0 text-center">
                         <img class="order-summery-footer-image"
                             src="https://6valley.6amtech.com/public/assets/front-end/png/Payment.png" alt="">
-                        <div class="deal-title">Authentic payment</div>
+                        <div class="deal-title">{{ __('Authentic payment')}}}</div>
                     </div>
                 </div>
             </div>

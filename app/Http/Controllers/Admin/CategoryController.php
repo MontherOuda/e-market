@@ -6,15 +6,21 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
+
+
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
+        // Gate::authorize('categories.index');
+
         $categories = Category::with('parent_category')->get();
         return view('Admin.categories.index', compact('categories'));
     }
@@ -24,6 +30,8 @@ class CategoryController extends Controller
      */
     public function create()
     {
+        // Gate::authorize('categories.create');
+
         $parents_categories = Category::all();
         return view('Admin.categories.create', compact('parents_categories'));
     }
@@ -33,6 +41,8 @@ class CategoryController extends Controller
      */
     public function store(StoreCategoryRequest $request)
     {
+        // Gate::authorize('categories.create');
+
         $category = new Category();
         $category->name = $request->category_name;
         $category->description = $request->description;
@@ -54,6 +64,8 @@ class CategoryController extends Controller
 
     public function show(string $status)
     {
+        // Gate::authorize('categories.view');
+
         $categories = Category::where('status',$status)->get();
         return view('Admin.categories.index',[
             'categories' => $categories ,
@@ -65,7 +77,8 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
- 
+        // Gate::authorize('categories.update');
+
         $parents_categories = Category::where('id', '<>', $category->id)
             ->orderBy('name', 'asc')
             ->get();
@@ -80,6 +93,7 @@ class CategoryController extends Controller
      */
     public function update(UpdateCategoryRequest $request, Category $category)
     {
+        // Gate::authorize('categories.update');
 
         $category->name = $request->category_name;
         $category->description = $request->description;
@@ -94,7 +108,7 @@ class CategoryController extends Controller
             $image_name = time() . '_image_' . $category->name . '.' . $file->getClientOriginalExtension();
             $file->storeAs("category", $image_name , ['disk' => 'public']);
             $category->image = "category/" . $image_name;
-            if ($category->image !== $old_image) {
+            if ($category->image !== $old_image && !empty($old_image)) {
                 Storage::disk('public')->delete($old_image);
             }
         }
@@ -109,8 +123,12 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        // Gate::authorize('categories.delete');
+
         $category->delete();
-        Storage::disk('public')->delete($category->image);
+        if (!empty($category->image)) {
+            Storage::disk('public')->delete($category->image);
+        }
 
         return redirect()->route('categories.index')
             ->with('success', 'Category deleted Successfully!');

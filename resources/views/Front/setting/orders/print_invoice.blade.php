@@ -195,7 +195,7 @@
                                         <tr>
                                             <td>
                                                 <a href="{{ route('front.home') }}"  class="invoice-logo">
-                                                    Madrid Store
+                                                    {{ __('Madrid Store')}}
                                                 </a>
 
                                             </td>
@@ -256,7 +256,7 @@
                                     </tr>
                                 </thead>
                                 </table>
-    
+
                                     </div>
                                 </div>
 
@@ -269,10 +269,10 @@
                                             <table class="table custom-table m-0">
                                                 <thead>
                                                     <tr>
-                                                        <th>Items</th>
-                                                        <th>Unit Price</th>
-                                                        <th>Quantity</th>
-                                                        <th> Total</th>
+                                                        <th>{{ __('Items')}}</th>
+                                                        <th>{{ __('Unit Price')}}</th>
+                                                        <th>{{ __('Quantity')}}</th>
+                                                        <th> {{ __('Total')}}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -294,11 +294,11 @@
                                                         <td>&nbsp;</td>
                                                         <td colspan="2">
                                                             <p>
-                                                                Subtotal<br>
-                                                                Shipping &amp; Handling<br>
-                                                                Tax<br>
+                                                                {{ __('Subtotal')}}<br>
+                                                                {{ __('Shipping')}} &amp; {{ __('Handling')}}<br>
+                                                                {{ __('Tax')}}<br>
                                                             </p>
-                                                            <h5 class="text-success"><strong>Grand Total</strong></h5>
+                                                            <h5 class="text-success"><strong>{{ __('Grand Total')}}</strong></h5>
                                                         </td>
                                                         <td>
                                                             <p>
@@ -321,12 +321,12 @@
                             <div class="invoice-footer " style="margin-top: 35px">
                                 <center>                                    <small>
 
-                                        
-                                Thank you for your Business.<br>
-                                Phone : +970592205023 <br>
-                                Email : Copy@madrid.com<br>
-                                Website : https://madrid.com<br>
-                                All copy right reserved © 2023 madrid<br>
+
+                                {{ __('Thank you for your Business.')}}<br>
+                                {{ __('Phone')}} : +970592205023 <br>
+                                {{ __('Email')}} : Copy@madrid.com<br>
+                                {{ __('Website')}} : https://madrid.com<br>
+                                {{ __('All copy right reserved © 2023 madrid')}}<br>
                                                                    </small>
  </center>
 

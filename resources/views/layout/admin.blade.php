@@ -13,7 +13,6 @@ License: For each use you must have a valid license purchased only from above li
 -->
 <html lang="en">
 	<!--begin::Head-->
-	<head><base href="../../../"/>
 		<title>Metronic - The World's #1 Selling Bootstrap Admin Template by Keenthemes</title>
 		<meta charset="utf-8" />
 		<meta name="description" content="The most advanced Bootstrap 5 Admin Theme with 40 unique prebuilt layouts on Themeforest trusted by 100,000 beginners and professionals. Multi-demo, Dark Mode, RTL support and complete React, Angular, Vue, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel versions. Grab your copy now and get life-time updates for free." />
@@ -28,6 +27,7 @@ License: For each use you must have a valid license purchased only from above li
 		<link rel="shortcut icon" href="{{ asset('Admin/assets/media/logos/favicon.ico')}}" />
 		<!--begin::Fonts(mandatory for all pages)-->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 		<!--end::Fonts-->
 		<!--begin::Vendor Stylesheets(used for this page only)-->
 		<link href="{{ asset('Admin/assets/plugins/custom/datatables/datatables.bundle.css')}}" rel="stylesheet" type="text/css" />
@@ -69,8 +69,8 @@ License: For each use you must have a valid license purchased only from above li
 						<!--end::Sidebar mobile toggle-->
 						<!--begin::Mobile logo-->
 						<div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
-							<a href="../../demo1/dist/index.html" class="d-lg-none">
-								<img alt="Logo" src="{{ asset('Admin/assets/media/logos/default-small') }}" class="h-30px" />
+							<a href="{{ route('dashboards.index') }}" class="d-lg-none">
+								<img alt="Logo" src="{{ asset('Admin/assets/media/logos/default-small.svg') }}" class="h-30px" />
 							</a>
 						</div>
 						<!--end::Mobile logo-->
@@ -83,20 +83,14 @@ License: For each use you must have a valid license purchased only from above li
 									<!--begin:Menu item-->
 									<div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start" class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
 										<!--begin:Menu link-->
-										<span class="menu-link">
-											<span class="menu-title">Dashboards</span>
-											<span class="menu-arrow d-lg-none"></span>
-										</span>
+
 										<!--end:Menu link-->
  									</div>
 									<!--end:Menu item-->
 									<!--begin:Menu item-->
 									<div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start" class="menu-item menu-lg-down-accordion me-0 me-lg-2">
 										<!--begin:Menu link-->
-										<span class="menu-link">
-											<span class="menu-title">Pages</span>
-											<span class="menu-arrow d-lg-none"></span>
-										</span>
+
 										<!--end:Menu link-->
 
 										</div>
@@ -104,10 +98,7 @@ License: For each use you must have a valid license purchased only from above li
 									<!--begin:Menu item-->
 									<div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start" class="menu-item here show menu-lg-down-accordion menu-sub-lg-down-indention me-0 me-lg-2">
 										<!--begin:Menu link-->
-										<span class="menu-link">
-											<span class="menu-title">Apps</span>
-											<span class="menu-arrow d-lg-none"></span>
-										</span>
+
 										<!--end:Menu link-->
 
 										</div>
@@ -115,10 +106,7 @@ License: For each use you must have a valid license purchased only from above li
 									<!--begin:Menu item-->
 									<div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start" class="menu-item menu-lg-down-accordion me-0 me-lg-2">
 										<!--begin:Menu link-->
-										<span class="menu-link">
-											<span class="menu-title">Layouts</span>
-											<span class="menu-arrow d-lg-none"></span>
-										</span>
+
 										<!--end:Menu link-->
 										<!--begin:Menu sub-->{{--
 										<div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown p-0 w-100 w-lg-850px">
@@ -282,11 +270,7 @@ License: For each use you must have a valid license purchased only from above li
 									<!--begin:Menu item-->
 									<div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start" class="menu-item menu-lg-down-accordion menu-sub-lg-down-indention me-0 me-lg-2">
 										<!--begin:Menu link-->
-										<span class="menu-link">
-											<span class="menu-title">Help</span>
-											<span class="menu-arrow d-lg-none"></span>
-										</span>
-										<!--end:Menu link-->
+ 										<!--end:Menu link-->
 										<!--begin:Menu sub-->{{--
 										<div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown px-lg-2 py-lg-4 w-lg-200px">
 											<!--begin:Menu item-->
@@ -1134,7 +1118,7 @@ License: For each use you must have a valid license purchased only from above li
 										<!--end::Svg Icon-->
 									</div>
 									<!--begin::Menu-->
-									<div class="menu menu-sub menu-sub-dropdown menu-column w-350px w-lg-375px" data-kt-menu="true">    
+									<div class="menu menu-sub menu-sub-dropdown menu-column w-350px w-lg-375px" data-kt-menu="true">
 										<!--begin::Heading-->
 										<div class="d-flex flex-column bgi-no-repeat rounded-top" style="background-image:url(' {{ asset('Admin/assets/media/misc/menu-header-bg.jpg')}} ')">
 											<!--begin::Title-->
@@ -2039,6 +2023,9 @@ License: For each use you must have a valid license purchased only from above li
 								</div>
 								<!--end::Theme mode-->
 								<!--begin::User menu-->
+								<div class="app-navbar-item ms-1 ms-md-3">
+									<a href="{{ route('front.home') }}" class="btn btn-sm btn-light-success">{{ __('Store') }}</a>
+								</div>
 								<div class="app-navbar-item ms-1 ms-md-3" id="kt_header_user_menu_toggle">
 									<!--begin::Menu wrapper-->
 									<div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
@@ -2056,9 +2043,9 @@ License: For each use you must have a valid license purchased only from above li
 												<!--end::Avatar-->
 												<!--begin::Username-->
 												<div class="d-flex flex-column">
-													<div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name }}
+													<div class="fw-bold d-flex align-items-center fs-5">
 													<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span></div>
-													<a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
+													<a href="#" class="fw-semibold text-muted text-hover-primary fs-7"></a>
 												</div>
 												<!--end::Username-->
 											</div>
@@ -2068,135 +2055,21 @@ License: For each use you must have a valid license purchased only from above li
 										<div class="separator my-2"></div>
 										<!--end::Menu separator-->
 										<!--begin::Menu item-->
-										<div class="menu-item px-5">
-											<a href="../../demo1/dist/account/overview.html" class="menu-link px-5">My Profile</a>
-										</div>
+
 										<!--end::Menu item-->
-										<!--begin::Menu item-->
-										<div class="menu-item px-5">
-											<a href="../../demo1/dist/apps/projects/list.html" class="menu-link px-5">
-												<span class="menu-text">My Projects</span>
-												<span class="menu-badge">
-													<span class="badge badge-light-danger badge-circle fw-bold fs-7">3</span>
-												</span>
-											</a>
-										</div>
-										<!--end::Menu item-->
-										<!--begin::Menu item-->
-										<div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
-											<a href="#" class="menu-link px-5">
-												<span class="menu-title">My Subscription</span>
-												<span class="menu-arrow"></span>
-											</a>
-											<!--begin::Menu sub-->
-											<div class="menu-sub menu-sub-dropdown w-175px py-4">
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/referrals.html" class="menu-link px-5">Referrals</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/billing.html" class="menu-link px-5">Billing</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/statements.html" class="menu-link px-5">Payments</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/statements.html" class="menu-link d-flex flex-stack px-5">Statements
-													<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="View your statements"></i></a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu separator-->
-												<div class="separator my-2"></div>
-												<!--end::Menu separator-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<div class="menu-content px-3">
-														<label class="form-check form-switch form-check-custom form-check-solid">
-															<input class="form-check-input w-30px h-20px" type="checkbox" value="1" checked="checked" name="notifications" />
-															<span class="form-check-label text-muted fs-7">Notifications</span>
-														</label>
-													</div>
-												</div>
-												<!--end::Menu item-->
-											</div>
-											<!--end::Menu sub-->
-										</div>
-										<!--end::Menu item-->
-										<!--begin::Menu item-->
-										<div class="menu-item px-5">
-											<a href="../../demo1/dist/account/statements.html" class="menu-link px-5">My Statements</a>
-										</div>
+
 										<!--end::Menu item-->
 										<!--begin::Menu separator-->
 										<div class="separator my-2"></div>
 										<!--end::Menu separator-->
 										<!--begin::Menu item-->
-										<div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
-											<a href="#" class="menu-link px-5">
-												<span class="menu-title position-relative">Language
-												<span class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0">English
-												<img class="w-15px h-15px rounded-1 ms-2" src="{{ asset('Admin/assets/media/flags/united-states') }}" alt="" /></span></span>
-											</a>
-											<!--begin::Menu sub-->
-											<div class="menu-sub menu-sub-dropdown w-175px py-4">
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/settings.html" class="menu-link d-flex px-5 active">
-													<span class="symbol symbol-20px me-4">
-														<img class="rounded-1" src="{{ asset('Admin/assets/media/flags/united-states') }}" alt="" />
-													</span>English</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/settings.html" class="menu-link d-flex px-5">
-													<span class="symbol symbol-20px me-4">
-														<img class="rounded-1" src="{{ asset('Admin/assets/media/flags/spain') }}" alt="" />
-													</span>Spanish</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/settings.html" class="menu-link d-flex px-5">
-													<span class="symbol symbol-20px me-4">
-														<img class="rounded-1" src="{{ asset('Admin/assets/media/flags/germany') }}" alt="" />
-													</span>German</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/settings.html" class="menu-link d-flex px-5">
-													<span class="symbol symbol-20px me-4">
-														<img class="rounded-1" src="{{ asset('Admin/assets/media/flags/japan') }}" alt="" />
-													</span>Japanese</a>
-												</div>
-												<!--end::Menu item-->
-												<!--begin::Menu item-->
-												<div class="menu-item px-3">
-													<a href="../../demo1/dist/account/settings.html" class="menu-link d-flex px-5">
-													<span class="symbol symbol-20px me-4">
-														<img class="rounded-1" src="{{ asset('Admin/assets/media/flags/france') }}" alt="" />
-													</span>French</a>
-												</div>
-												<!--end::Menu item-->
-											</div>
-											<!--end::Menu sub-->
-										</div>
+
 										<!--end::Menu item-->
 										<!--begin::Menu item-->
-										<div class="menu-item px-5 my-1">
-											<a href="../../demo1/dist/account/settings.html" class="menu-link px-5">Account Settings</a>
-										</div>
-										<!--end::Menu item-->
+ 										<!--end::Menu item-->
 										<!--begin::Menu item-->
 										<div class="menu-item px-5">
-											<a href="{{ route('admin.logout') }}" class="menu-link px-5">Sign Out</a>
+											<a href="{{ route('logout.seller') }}" class="menu-link px-5">Sign Out</a>
 										</div>
 										<!--end::Menu item-->
 									</div>
@@ -2224,7 +2097,7 @@ License: For each use you must have a valid license purchased only from above li
 						<!--end::Header wrapper-->
 					</div>
 					<!--end::Header container-->
-				</div> 
+				</div>
 				<!--end::Header-->
 				<!--begin::Wrapper-->
 				<div class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper">
@@ -2233,7 +2106,7 @@ License: For each use you must have a valid license purchased only from above li
 						<!--begin::Logo-->
 						<div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
 							<!--begin::Logo image-->
-							<a href="../../demo1/dist/index.html">
+							<a href="{{ route('dashboards.index') }}">
 								<img alt="Logo" src="{{ asset('Admin/assets/media/logos/default-dark.svg') }}" class="h-25px app-sidebar-logo-default" />
 								<img alt="Logo" src="{{ asset('Admin/assets/media/logos/default-small.svg') }}" class="h-20px app-sidebar-logo-minimize" />
 							</a>
@@ -2274,7 +2147,7 @@ License: For each use you must have a valid license purchased only from above li
 												</span>
 												<!--end::Svg Icon-->
 											</span>
-											<span class="menu-title">Dashboards</span>
+											<span class="menu-title"><a class="text-light" href="{{ route('dashboards.index') }}">Dashboards</a></span>
 
 										</a>
 										<!--end:Menu link-->
@@ -2294,7 +2167,7 @@ License: For each use you must have a valid license purchased only from above li
 									<div class="menu-item pt-5">
 										<!--begin:Menu content-->
 										<div class="menu-content">
-											<span class="menu-heading fw-bold text-uppercase fs-7">PRODUCT MANAGEMENT</span>
+											<a href="{{ route('products.index') }}"><span class="menu-heading fw-bold text-uppercase fs-7">PRODUCT MANAGEMENT</span></a>
 										</div>
 										<!--end:Menu content-->
 									</div>
@@ -2310,7 +2183,7 @@ License: For each use you must have a valid license purchased only from above li
 
 
 
-
+@can("products.index")
 									<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
 										<!--begin:Menu link-->
 										<span class="menu-link">
@@ -2380,8 +2253,9 @@ License: For each use you must have a valid license purchased only from above li
 										</div>
 										<!--end:Menu sub-->
 									</div>
+@endcan
 
-
+@can("categories.index")
 									<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
 										<!--begin:Menu link-->
 										<span class="menu-link">
@@ -2440,15 +2314,9 @@ License: For each use you must have a valid license purchased only from above li
 										</div>
 										<!--end:Menu sub-->
 									</div>
+@endcan
 
-									<!--begin:Menu item-->
-									<div class="menu-item pt-5">
-										<!--begin:Menu content-->
-										<div class="menu-content">
-											<span class="menu-heading fw-bold text-uppercase fs-7">PRODUCT MANAGEMENT</span>
-										</div>
-										<!--end:Menu content-->
-									</div>
+@can("orders.index")
 
 									<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
 										<!--begin:Menu link-->
@@ -2537,7 +2405,7 @@ License: For each use you must have a valid license purchased only from above li
 										</div>
 										<!--end:Menu sub-->
 									</div>
-
+@endcan
 
 
 
@@ -2547,42 +2415,100 @@ License: For each use you must have a valid license purchased only from above li
 									<div class="menu-item pt-5">
 										<!--begin:Menu content-->
 										<div class="menu-content">
-											<span class="menu-heading fw-bold text-uppercase fs-7">USER MANAGEMENT</span>
+											<a href="{{ route('customers.index') }}"><span class="menu-heading fw-bold text-uppercase fs-7">USER MANAGEMENT</span></a>
 										</div>
 										<!--end:Menu content-->
 									</div>
 
 
 									<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-										<!--begin:Menu link--> 
-										<a class="menu-link" href="{{route('customers.index') }}">
-											<span class="menu-icon">
-												<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
-												<span class="svg-icon svg-icon-2">
-													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-														<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
-														<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
-													</svg>
+										<!--begin:Menu link-->
+										@can("customers.index")
+										<div class="menu-item">
+
+											<a class="menu-link" href="{{route('customers.index') }}">
+												<span class="menu-icon">
+													<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
+													<span class="svg-icon svg-icon-2">
+														<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
+															<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
+														</svg>
+													</span>
+													<!--end::Svg Icon-->
 												</span>
-												<!--end::Svg Icon-->
-											</span>
-											<span class="menu-title">Customers</span>
- 
-										</a>
-										<a class="menu-link" href="{{route('sellers.index') }}">
-											<span class="menu-icon">
-												<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
-												<span class="svg-icon svg-icon-2">
-													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-														<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
-														<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
-													</svg>
+												<span class="menu-title">Customers</span>
+
+											</a>
+										</div>
+
+										@endcan
+
+
+
+
+
+
+
+ 											@can("sellers.index")
+											<div class="menu-item">
+												<a class="menu-link" href="{{route('sellers.index') }}">
+													<span class="menu-icon">
+														<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
+														<span class="svg-icon svg-icon-2">
+															<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
+																<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
+															</svg>
+														</span>
+														<!--end::Svg Icon-->
+													</span>
+													<span  class="menu-title">Sellers</span>
+												</a>
+											</div>
+											@endcan
+
+										@can('sellers.view')
+
+ 											<div class="menu-item">
+
+													<a class="menu-link" href="{{route('sellers.show',Auth::id()) }}">
+														<span class="menu-icon">
+															<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
+															<span class="svg-icon svg-icon-2">
+																<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
+																	<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
+																</svg>
+															</span>
+															<!--end::Svg Icon-->
+														</span>
+														<span  class="menu-title">Sellers Info</span>
+													</a>
+											</div>
+										@endcan
+
+
+										@can("roles.index")
+										<div class="menu-item">
+
+											<a class="menu-link" href="{{route('roles.index') }}">
+												<span class="menu-icon">
+														<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
+													<span class="svg-icon svg-icon-2">
+														<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
+															<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
+														</svg>
+													</span>
+														<!--end::Svg Icon-->
 												</span>
-												<!--end::Svg Icon-->
-											</span>
-											<span  class="menu-title">Sellers</span>
- 
-										</a>
+												<span  class="menu-title">Roles</span>
+											</a>
+										</div>
+										@endcan
+
+
 										<!--end:Menu link-->
 										<!--begin:Menu sub-->
 										{{--<div class="menu-sub menu-sub-accordion">
@@ -2645,27 +2571,35 @@ License: For each use you must have a valid license purchased only from above li
 										<!--end:Menu sub-->
 									</div>
 
+									<div class="menu-item pt-5">
+										<!--begin:Menu content-->
+										<div class="menu-content">
+											<span class="menu-heading fw-bold text-uppercase fs-7">HELP & SUPPORT SECTION</span>
+										</div>
+										<!--end:Menu content-->
+									</div>
 
+									@can("tickets.index")
+										<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+											<div class="menu-item">
 
+											<a class="menu-link" href="{{route('tickets.index') }}">
+												<span class="menu-icon">
+													<!--begin::Svg Icon | path: icons/duotune/abstract/abs042.svg-->
+													<span class="svg-icon svg-icon-2">
+														<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<path d="M18 21.6C16.6 20.4 9.1 20.3 6.3 21.2C5.7 21.4 5.1 21.2 4.7 20.8L2 18C4.2 15.8 10.8 15.1 15.8 15.8C16.2 18.3 17 20.5 18 21.6ZM18.8 2.8C18.4 2.4 17.8 2.20001 17.2 2.40001C14.4 3.30001 6.9 3.2 5.5 2C6.8 3.3 7.4 5.5 7.7 7.7C9 7.9 10.3 8 11.7 8C15.8 8 19.8 7.2 21.5 5.5L18.8 2.8Z" fill="currentColor" />
+															<path opacity="0.3" d="M21.2 17.3C21.4 17.9 21.2 18.5 20.8 18.9L18 21.6C15.8 19.4 15.1 12.8 15.8 7.8C18.3 7.4 20.4 6.70001 21.5 5.60001C20.4 7.00001 20.2 14.5 21.2 17.3ZM8 11.7C8 9 7.7 4.2 5.5 2L2.8 4.8C2.4 5.2 2.2 5.80001 2.4 6.40001C2.7 7.40001 3.00001 9.2 3.10001 11.7C3.10001 15.5 2.40001 17.6 2.10001 18C3.20001 16.9 5.3 16.2 7.8 15.8C8 14.2 8 12.7 8 11.7Z" fill="currentColor" />
+														</svg>
+													</span>
+													<!--end::Svg Icon-->
+												</span>
+												<span class="menu-title">Support Ticket</span>
+											</a>
+											</div>
+										</div>
+									@endcan
 
-
-
-
-
-
-									<!--end:Menu item-->
-									<!--begin:Menu item-->
-
-									<!--end:Menu item-->
- 
- 
-									<!--end:Menu item-->
-								
-									<!--end:Menu item-->
- 
-									<!--end:Menu item-->
-
-									
 									<!--end:Menu item-->
 								</div>
 								<!--end::Menu-->
@@ -2700,11 +2634,11 @@ License: For each use you must have a valid license purchased only from above li
 						<!--begin::Content wrapper-->
 						<div class="d-flex flex-column flex-column-fluid">
 							<!--begin::Toolbar-->
-                            
+
  							<!--end::Toolbar-->
 							<!--begin::Content-->
                             {{ $slot }}
- 
+
 							<!--end::Content-->
 						</div>
 						<!--end::Content wrapper-->
@@ -2733,7 +2667,7 @@ License: For each use you must have a valid license purchased only from above li
 								<!--end::Menu-->
 							</div>
 							<!--end::Footer container-->
-						</div> 
+						</div>
 						<!--end::Footer-->
 					</div>
 					<!--end:::Main-->
@@ -2743,8 +2677,8 @@ License: For each use you must have a valid license purchased only from above li
 				<!--end::Wrapper-->
 			</div>
 			<!--end::Page-->
-		</div>  
-        
+		</div>
+
 		<!--end::App-->
 		<!--begin::Drawers-->
 
@@ -4146,7 +4080,7 @@ License: For each use you must have a valid license purchased only from above li
 			</span>
 			<!--end::Svg Icon-->
 		</div>
-      
+
 
 		<!--end::Scrolltop-->
 
@@ -5491,7 +5425,7 @@ License: For each use you must have a valid license purchased only from above li
 				<!--end::Modal content-->
 			</div>
 			<!--end::Modal dialog-->
-		</div> 
+		</div>
 		<!--end::Modal - Create App-->
 		<!--begin::Modal - Users Search-->
 		<div class="modal fade" id="kt_modal_users_search" tabindex="-1" aria-hidden="true">
@@ -5742,7 +5676,7 @@ License: For each use you must have a valid license purchased only from above li
 												<!--end::Avatar-->
 												<!--begin::Details-->
 												<div class="ms-5">
-													<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">{{ Auth::user()->name }}</a>
+													<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2"></a>
 													<div class="fw-semibold text-muted">max@kt.com</div>
 												</div>
 												<!--end::Details-->
@@ -6421,7 +6355,7 @@ License: For each use you must have a valid license purchased only from above li
 										<!--end::Avatar-->
 										<!--begin::Details-->
 										<div class="ms-5">
-											<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">{{ Auth::user()->name }}</a>
+											<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">{{ user()->name }}</a>
 											<div class="fw-semibold text-muted">max@kt.com</div>
 										</div>
 										<!--end::Details-->
@@ -6870,20 +6804,20 @@ License: For each use you must have a valid license purchased only from above li
 		<script src="{{ asset('Admin/assets/plugins/custom/formrepeater/formrepeater.bundle.js')}}"></script>
 		<!--end::Vendors Javascript-->
 		<!--begin::Custom Javascript(used for this page only)-->
-		   <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>  
+		   <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/categories.js') }}"></script>
 		<script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
 
 
-		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/save-category.js') }}"></script> 
+		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/save-category.js') }}"></script>
 		<script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/catalog/save-product.js') }}"></script>
-		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/sales/listing.js') }}"></script> 
+		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/sales/listing.js') }}"></script>
 
 
-		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/listing.js') }}"></script> 
-		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/add.js') }}"></script> 
-		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/export.js') }}"></script> 
+		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/listing.js') }}"></script>
+		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/add.js') }}"></script>
+		 <script src="{{ asset('Admin/assets/js/custom/apps/ecommerce/customers/listing/export.js') }}"></script>
 
-		 
+
 		<script src="{{ asset('Admin/assets/js/widgets.bundle.js') }}"></script>
 		<script src="{{ asset('Admin/assets/js/custom/widgets.js') }}"></script>
 		<script src="{{ asset('Admin/assets/js/custom/apps/chat/chat.js') }}"></script>
@@ -6896,4 +6830,3 @@ License: For each use you must have a valid license purchased only from above li
 	<!--end::Body-->
 </html>
 
- 

@@ -11,7 +11,7 @@
     </div>
     @endif
 
-    
+
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
         <!--begin::Content wrapper-->
         <div class="d-flex flex-column flex-column-fluid">
@@ -159,7 +159,7 @@
                 <!--begin::Content container-->
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <!--begin::Form-->
-                    <form   class="form d-flex flex-column flex-lg-row"  action="{{ route('products.store') }}" method="post" enctype="multipart/form-data">
+                    <form id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row" action="{{ route('products.store') }}" method="post" enctype="multipart/form-data">
                         <!--begin::Aside column-->
                         @csrf
                         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
@@ -178,11 +178,16 @@
                                 <div class="card-body text-center pt-0">
                                     <!--begin::Image input-->
                                     <!--begin::Image input placeholder-->
-                                    <style>.image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme="dark"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }</style>
+                                    <style>
+                                        .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); }
+                                        [data-bs-theme="dark"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }
+                                        .image-input-wrapper { background-size: cover; background-position: 50% 50%; }
+                                        .image-position-controls .form-range { width: 140px; }
+                                    </style>
                                     <!--end::Image input placeholder-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3" data-kt-image-input="true">
+                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3" data-kt-image-input="true" data-image-positioner>
                                         <!--begin::Preview existing avatar-->
-                                        <div class="image-input-wrapper w-150px h-150px"></div>
+                                        <div class="image-input-wrapper w-150px h-150px" style="background-position: 50% 50%"></div>
                                         <!--end::Preview existing avatar-->
                                         <!--begin::Label-->
                                         <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Change avatar">
@@ -203,6 +208,14 @@
                                             <i class="bi bi-x fs-2"></i>
                                         </span>
                                         <!--end::Remove-->
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-3 image-position-controls" data-image-position-controls>
+                                        <span class="text-muted fw-semibold me-2">Image Position</span>
+                                        <input type="range" class="form-range" min="0" max="100" value="50" data-image-pos-x>
+                                        <input type="range" class="form-range" min="0" max="100" value="50" data-image-pos-y>
+                                        <button type="button" class="btn btn-sm btn-light" data-image-pos-center>Center</button>
+                                        <input type="hidden" name="image_pos_x" value="50" data-image-pos-x-value>
+                                        <input type="hidden" name="image_pos_y" value="50" data-image-pos-y-value>
                                     </div>
                                     <!--end::Image input-->
                                     <!--begin::Description-->
@@ -289,13 +302,13 @@
                                 <!--end::Card body-->
                             </div>
                             <!--begin::Category & tags-->
- 
+
                             <!--end::Category & tags-->
                             <!--begin::Weekly sales-->
-                            
+
                             <!--end::Weekly sales-->
                             <!--begin::Template settings-->
-       
+
                             <!--end::Template settings-->
                         </div>
                         <!--end::Aside column-->
@@ -406,7 +419,7 @@
 
 
 
- 
+
                                             <!--end::Card header-->
                                         </div>
                                         <!--end::Media-->
@@ -433,6 +446,17 @@
                                                     <div class="text-muted fs-7">Set the product price.</div>
                                                     <!--end::Description-->
                                                 </div>
+
+                                                <div class="mb-10 fv-row">
+                                                    <!--begin::Label-->
+                                                    <label class="required form-label">previous Price</label>
+                                                    <!--end::Label-->
+                                                    <!--begin::Input-->
+                                                    <input type="text" name="previous_price" class="form-control mb-2" placeholder="Product price" value="" />
+                                                    <!--end::Input-->
+                                                    <!--begin::Description-->
+                                                    <!--end::Description-->
+                                                </div>
                                                 <!--end::Input group-->
                                                 <!--begin::Input group-->
                                                  <!--end:Tax-->
@@ -447,9 +471,9 @@
                                 <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
                                     <div class="d-flex flex-column gap-7 gap-lg-10">
                                         <!--begin::Inventory-->
-                
+
                                         <!--end::Inventory-->
-                                    
+
                                         <!--end::Meta options-->
                                     </div>
                                 </div>
@@ -479,8 +503,43 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
- 
+
         <!--end::Footer-->
     </div>
     <!--end::Content-->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-image-positioner]').forEach((container) => {
+            const wrapper = container.querySelector('.image-input-wrapper');
+            const controls = container.parentElement.querySelector('[data-image-position-controls]');
+            if (!wrapper || !controls) return;
+
+            const xInput = controls.querySelector('[data-image-pos-x]');
+            const yInput = controls.querySelector('[data-image-pos-y]');
+            const xValue = controls.querySelector('[data-image-pos-x-value]');
+            const yValue = controls.querySelector('[data-image-pos-y-value]');
+            const centerBtn = controls.querySelector('[data-image-pos-center]');
+
+            const applyPosition = () => {
+                const x = xInput.value;
+                const y = yInput.value;
+                wrapper.style.backgroundPosition = `${x}% ${y}%`;
+                if (xValue) xValue.value = x;
+                if (yValue) yValue.value = y;
+            };
+
+            xInput.addEventListener('input', applyPosition);
+            yInput.addEventListener('input', applyPosition);
+            if (centerBtn) {
+                centerBtn.addEventListener('click', () => {
+                    xInput.value = 50;
+                    yInput.value = 50;
+                    applyPosition();
+                });
+            }
+
+            applyPosition();
+        });
+    });
+</script>
 </x-layout-admin>

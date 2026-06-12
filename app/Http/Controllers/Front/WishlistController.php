@@ -50,6 +50,14 @@ class WishlistController extends Controller
             $wishlist->user_id = Auth::id();
             $wishlist->product_id = $id;
             $saved = $wishlist->save();
+            if($saved) {
+                return response()->json(['data'=> 'added into wishlist Is Successfully']);
+            }
+        }
+
+        $deleted = Wishlist::destroy($result->id);
+        if($deleted) {
+            return response()->json(['data'=> 'remove from wishlist Is Successfully']);
         }
 
              return redirect()->route('front.products.show',$id);

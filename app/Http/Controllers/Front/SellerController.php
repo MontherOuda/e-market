@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\ProductRating;
 use App\Models\Store;
 use Illuminate\Http\Request;
 
@@ -41,9 +43,27 @@ class SellerController extends Controller
     public function show(string $id)
     {
         $store = Store::findOrFail($id);
+        $storeId = $store->id;
 
+        $products = $store->products()->paginate(12);
+
+        $categoriesWithProducts = Category::whereHas('products', function ($query) use ($storeId) {
+            $query->where('store_id', $storeId);
+        })->get();
+        
+        $StoreCountRation = ProductRating::whereIn('product_id', function ($query) use ($storeId) {
+            $query->select('id')
+                ->from('products')
+                ->where('store_id', $storeId);
+        })
+        ->count();
+
+        
         return view('Front.sellers.show',[
             'store' => $store,
+            'StoreCountRation' => $StoreCountRation,
+            'products' => $products,
+            'categoriesWithProducts' => $categoriesWithProducts,
         ]);
     }
 

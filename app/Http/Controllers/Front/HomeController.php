@@ -16,10 +16,18 @@ class HomeController extends Controller
         $categories = Category::take(10)->get();
         $stores = Store::take(10)->get();
 
+        $popular_categories = Category::withCount('products')
+        ->orderByDesc('products_count')
+        ->limit(4)
+        ->get();
+        $products =  Product::take(20)->get();
+
+
         return view('front.home', [
-            'products' => Product::all(),
+            'products' => $products,
             'last_products' => $last_products,
             'categories' => $categories,
+            'popular_categories' => $popular_categories,
             'stores' => $stores
         ]);
     }
@@ -39,5 +47,5 @@ class HomeController extends Controller
 
 
 
-    
+
 }

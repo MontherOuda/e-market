@@ -56,14 +56,7 @@
                         <!--begin::Filter menu-->
                         <div class="m-0">
                             <!--begin::Menu toggle-->
-                            <a href="#" class="btn btn-sm btn-flex bg-body btn-color-gray-700 btn-active-color-primary fw-bold" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                            <!--begin::Svg Icon | path: icons/duotune/general/gen031.svg-->
-                            <span class="svg-icon svg-icon-6 svg-icon-muted me-1">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M19.0759 3H4.72777C3.95892 3 3.47768 3.83148 3.86067 4.49814L8.56967 12.6949C9.17923 13.7559 9.5 14.9582 9.5 16.1819V19.5072C9.5 20.2189 10.2223 20.7028 10.8805 20.432L13.8805 19.1977C14.2553 19.0435 14.5 18.6783 14.5 18.273V13.8372C14.5 12.8089 14.8171 11.8056 15.408 10.964L19.8943 4.57465C20.3596 3.912 19.8856 3 19.0759 3Z" fill="currentColor" />
-                                </svg>
-                            </span>
-                            <!--end::Svg Icon-->Filter</a>
+                            
                             <!--end::Menu toggle-->
                             <!--begin::Menu 1-->
                             <div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true" id="kt_menu_63de8ab8d2b1a">
@@ -146,7 +139,7 @@
                         <!--begin::Secondary button-->
                         <!--end::Secondary button-->
                         <!--begin::Primary button-->
-                        <a href="#" class="btn btn-sm fw-bold btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Create</a>
+                        {{-- <a href="#" class="btn btn-sm fw-bold btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Create</a> --}}
                         <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
@@ -179,11 +172,16 @@
                                 <div class="card-body text-center pt-0">
                                     <!--begin::Image input-->
                                     <!--begin::Image input placeholder-->
-                                    <style>.image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme="dark"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }</style>
+                                    <style>
+                                        .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); }
+                                        [data-bs-theme="dark"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }
+                                        .image-input-wrapper { background-size: cover; background-position: 50% 50%; }
+                                        .image-position-controls .form-range { width: 140px; }
+                                    </style>
                                     <!--end::Image input placeholder-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3" data-kt-image-input="true">
+                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3" data-kt-image-input="true" data-image-positioner>
                                         <!--begin::Preview existing avatar-->
-                                        <div class="image-input-wrapper w-150px h-150px" style="background-image: url('{{ $product->image_path}}')"></div>
+                                        <div class="image-input-wrapper w-150px h-150px" style="background-image: url('{{ $product->image_path}}'); background-position: {{ $product->image_pos_x ?? 50 }}% {{ $product->image_pos_y ?? 50 }}%"></div>
                                         <!--end::Preview existing avatar-->
                                         <!--begin::Label-->
                                         <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Change avatar">
@@ -204,6 +202,14 @@
                                             <i class="bi bi-x fs-2"></i>
                                         </span>
                                         <!--end::Remove-->
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-3 image-position-controls" data-image-position-controls>
+                                        <span class="text-muted fw-semibold me-2">Image Position</span>
+                                        <input type="range" class="form-range" min="0" max="100" value="{{ $product->image_pos_x ?? 50 }}" data-image-pos-x>
+                                        <input type="range" class="form-range" min="0" max="100" value="{{ $product->image_pos_y ?? 50 }}" data-image-pos-y>
+                                        <button type="button" class="btn btn-sm btn-light" data-image-pos-center>Center</button>
+                                        <input type="hidden" name="image_pos_x" value="{{ $product->image_pos_x ?? 50 }}" data-image-pos-x-value>
+                                        <input type="hidden" name="image_pos_y" value="{{ $product->image_pos_y ?? 50 }}" data-image-pos-y-value>
                                     </div>
                                     <!--end::Image input-->
                                     <!--begin::Description-->
@@ -454,6 +460,16 @@
                                                     <div class="text-muted fs-7">Set the product price.</div>
                                                     <!--end::Description-->
                                                 </div>
+                                                <div class="mb-10 fv-row">
+                                                    <!--begin::Label-->
+                                                    <label class="required form-label">previous Price</label>
+                                                    <!--end::Label-->
+                                                    <!--begin::Input-->
+                                                    <input type="text" name="previous_price" class="form-control mb-2" placeholder="Product price" value="{{ old('previous_price', $product->previous_price)}}"   />
+                                                    <!--end::Input-->
+                                                    <!--begin::Description-->
+                                                    <!--end::Description-->
+                                                </div>
                                                 <!--end::Input group-->
                                                 <!--begin::Input group-->
                                                  <!--end:Tax-->
@@ -504,4 +520,39 @@
         <!--end::Footer-->
     </div>
     <!--end::Content-->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-image-positioner]').forEach((container) => {
+            const wrapper = container.querySelector('.image-input-wrapper');
+            const controls = container.parentElement.querySelector('[data-image-position-controls]');
+            if (!wrapper || !controls) return;
+
+            const xInput = controls.querySelector('[data-image-pos-x]');
+            const yInput = controls.querySelector('[data-image-pos-y]');
+            const xValue = controls.querySelector('[data-image-pos-x-value]');
+            const yValue = controls.querySelector('[data-image-pos-y-value]');
+            const centerBtn = controls.querySelector('[data-image-pos-center]');
+
+            const applyPosition = () => {
+                const x = xInput.value;
+                const y = yInput.value;
+                wrapper.style.backgroundPosition = `${x}% ${y}%`;
+                if (xValue) xValue.value = x;
+                if (yValue) yValue.value = y;
+            };
+
+            xInput.addEventListener('input', applyPosition);
+            yInput.addEventListener('input', applyPosition);
+            if (centerBtn) {
+                centerBtn.addEventListener('click', () => {
+                    xInput.value = 50;
+                    yInput.value = 50;
+                    applyPosition();
+                });
+            }
+
+            applyPosition();
+        });
+    });
+</script>
 </x-layout-admin>

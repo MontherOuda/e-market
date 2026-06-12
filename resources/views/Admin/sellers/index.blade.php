@@ -193,7 +193,9 @@
 													<!--end::Svg Icon-->Export</button>
 													<!--end::Export-->
 													<!--begin::Add customer-->
+													@can("sellers.create")
 													<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_add_customer">Add Seller</button>
+													@endcan
 													<!--end::Add customer-->
 												</div>
 												<!--end::Toolbar-->
@@ -258,7 +260,7 @@
 														<!--end::Name=-->
 														<!--begin::Email=-->
 														<td>
-															<a href="{{ route('customers.show',$seller->id) }}" class="text-gray-600 text-hover-primary mb-1">{{ $seller->name }}</a>
+															<a href="#" class="text-gray-600 text-hover-primary mb-1">{{ $seller->name }}</a>
 														</td>
 														<td>
 															<div class="ms-4">
@@ -293,14 +295,18 @@
 															<!--begin::Menu-->
 															<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">
 																<!--begin::Menu item-->
-																<div class="menu-item px-3">
-																	<a href="{{ route('sellers.show',$seller->id) }}" class="menu-link px-3">View</a>
-																</div>
+																@can("sellers.view")
+																	<div class="menu-item px-3">
+																		<a href="{{ route('sellers.show',$seller->id) }}" class="menu-link px-3">View</a>
+																	</div>
+																@endcan
 																<!--end::Menu item-->
 																<!--begin::Menu item-->
+																@can("sellers.delete")
 																<div class="menu-item px-3">
 																	<a href="#" class="menu-link px-3" data-kt-customer-table-filter="delete_row">Delete</a>
 																</div>
+																@endcan
 																<!--end::Menu item-->
 															</div>
 															<!--end::Menu-->

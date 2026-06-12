@@ -5,27 +5,42 @@ namespace App\View\Components;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Session;
 use Illuminate\View\Component;
 use NumberFormatter;
 
 class Currency extends Component
 {
     public $amount;
+    public $currencyCode;
+    public $finalResult;
 
-    /**
-     * Create a new component instance.
-     */
     public function __construct($amount)
     {
-        $formtter = new NumberFormatter(App::currentLocale(), NumberFormatter::CURRENCY);
-        $this->amount = $formtter->formatCurrency($amount, 'ILS');
+        $currencyCode = Session::get('currency_code', 'ILS');
+        $IlS_Value = Session::get('IlS_Value');
+
+        $this->currencyCode = $currencyCode;
+
+        $this->amount = $amount;
+         
+        if ($currencyCode == 'ILS' ) {
+            $rate = $IlS_Value ?: 3.65;
+            $this->finalResult = $amount * $rate;
+        } else {
+            $this->finalResult = $amount;
+        }
+
+
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     */
     public function render(): View|Closure|string
     {
-        return view('components.currency');
+        $convertedAmount = $this->finalResult;
+        $currencySymbol = ($this->currencyCode === 'ILS') ? '₪' : '$';
+        $displayAmount = $currencySymbol . ' ' . $convertedAmount;
+
+        return view('components.currency', compact('displayAmount'));
     }
 }

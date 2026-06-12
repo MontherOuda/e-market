@@ -2,7 +2,7 @@
     <div class="container mb-md-4  __inline-65">
         <div class="row mt-3 mb-3 border-bottom">
             <div class="col-md-8">
-                <h4 class="mt-2 text-start">All Sellers</h4>
+                <h4 class="mt-2 text-start">{{ __('All Sellers')}}</h4>
             </div>
             <div class="col-md-4">
                 <form action="#">
@@ -10,7 +10,7 @@
                     <div class="input-group mb-3">
                         <input type="text" class="form-control" placeholder="Shop name" name="shop_name" required>
                         <div class="input-group-append">
-                            <button class="btn btn-outline-secondary" type="submit">Search</button>
+                            <button class="btn btn-outline-secondary" type="submit">{{ __('Search')}}</button>
                         </div>
                     </div>
                 </form>
@@ -67,9 +67,9 @@
                                 @if ($store->status == 'inactive')
                                     <a href="{{ route('front.sellers.show',$store->id) }}">
                                         <span class="temporary-closed">
-                                            <span>Closed now</span>
+                                            <span>{{ __('Closed now')}}</span>
                                         </span>
-                                    </a>    
+                                    </a>
                                 @endif
 
                                 <a href="{{ route('front.sellers.show',$store->id) }}">

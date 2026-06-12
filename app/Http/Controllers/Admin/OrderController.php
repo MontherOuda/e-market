@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use Illuminate\Support\Facades\Gate;
 
 class OrderController extends Controller
 {
@@ -17,6 +18,8 @@ class OrderController extends Controller
      */
     public function index()
     {
+        // Gate::authorize('orders.index');
+
         if (Auth::user()->type == "seller") {
             $seller = Auth::user();
             $store = Store::where('user_id', $seller->id)->first();
@@ -36,7 +39,8 @@ class OrderController extends Controller
      */
     public function create()
     {
-        
+        Gate::authorize('orders.create');
+
     }
 
     /**
@@ -44,7 +48,8 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request)
     {
-        
+        Gate::authorize('orders.create');
+
     }
 
     /**
@@ -52,6 +57,8 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
+        // Gate::authorize('orders.view');
+
         return view('Admin.orders.show',[
             'order' => $order,
         ]);
@@ -62,14 +69,16 @@ class OrderController extends Controller
      */
     public function edit(string $status)
     {
-        if (Auth::user()->type == "seller") {
-            $seller = Auth::user();
-            $store = Store::where('user_id', $seller->id)->first();
-            $orders = Order::where('store_id',$store->id)->where('status',$status)->get();
-        }
-        if (Auth::user()->type == "admin") {
+        // Gate::authorize('orders.update');
+
+        // if (Auth::user()->type == "seller") {
+        //     $seller = Auth::user();
+        //     $store = Store::where('user_id', $seller->id)->first();
+        //     $orders = Order::where('store_id',$store->id)->where('status',$status)->get();
+        // }
+        // if (Auth::user()->type == "admin") {
             $orders = Order::where('status',$status)->get();
-        }
+        // }
 
         // $orders = Order::where('status',$status)->get();
         return view('Admin.orders.index',[
@@ -82,7 +91,7 @@ class OrderController extends Controller
      */
     public function update(UpdateOrderRequest $request, Order $order)
     {
-        //
+        Gate::authorize('orders.update');
     }
 
     /**
@@ -90,6 +99,6 @@ class OrderController extends Controller
      */
     public function destroy(Order $order)
     {
-        //
+        Gate::authorize('orders.delete');
     }
 }

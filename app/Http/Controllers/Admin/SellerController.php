@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class SellerController extends Controller
 {
@@ -13,6 +14,8 @@ class SellerController extends Controller
      */
     public function index()
     {
+        // Gate::authorize('sellers.index');
+
         $sellers = User::where('type','seller')->get();
         return view('Admin.sellers.index',[
             'sellers' => $sellers,
@@ -24,7 +27,7 @@ class SellerController extends Controller
      */
     public function create()
     {
-        //
+        Gate::authorize('sellers.create');
     }
 
     /**
@@ -32,7 +35,7 @@ class SellerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Gate::authorize('sellers.create');
     }
 
     /**
@@ -40,8 +43,9 @@ class SellerController extends Controller
      */
     public function show(string $id)
     {
-        $seller = User::findOrFail($id);
+        // Gate::authorize('sellers.view');
 
+        $seller = User::findOrFail($id);
         // auth()->user()->withLastActivity()->get()
         // $order = Order::where('user_id','=',$customer->id)->first();
         // $orders = Order::where('user_id','=',$customer->id)->get();
@@ -57,7 +61,7 @@ class SellerController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        Gate::authorize('sellers.update');
     }
 
     /**
@@ -65,7 +69,7 @@ class SellerController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        Gate::authorize('sellers.update');
     }
 
     /**
@@ -73,6 +77,6 @@ class SellerController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Gate::authorize('sellers.delete');
     }
 }

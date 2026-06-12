@@ -1,1 +1,1 @@
-<span>{{ $amount }}</span>
+<span>{{ $displayAmount }}</span>

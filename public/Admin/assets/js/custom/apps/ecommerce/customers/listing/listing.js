@@ -75,6 +75,13 @@ var KTCustomersList = function () {
                     }
                 }).then(function (result) {
                     if (result.value) {
+                        const deleteForm = parent.querySelector('form[data-delete-form="customer"]');
+
+                        if (deleteForm) {
+                            deleteForm.submit();
+                            return;
+                        }
+
                         Swal.fire({
                             text: "You have deleted " + customerName + "!.",
                             icon: "success",
@@ -84,7 +91,7 @@ var KTCustomersList = function () {
                                 confirmButton: "btn fw-bold btn-primary",
                             }
                         }).then(function () {
-                            // Remove current row
+                            // Remove current row (fallback)
                             datatable.row($(parent)).remove().draw();
                         });
                     } else if (result.dismiss === 'cancel') {

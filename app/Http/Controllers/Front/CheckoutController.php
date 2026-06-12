@@ -81,8 +81,7 @@ class CheckoutController extends Controller
             DB::rollBack();
             throw $e;
         }
-        return 'yes';
-        return Redirect::route('payments.paypal', $order->id);
+         return Redirect::route('orders.show', $order->id);
         
     }
 

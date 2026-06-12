@@ -1,7 +1,7 @@
 <x-layout-front>
     @if ($errors->any())
         <div class="alert alert-danger">
-            Error!
+            {{ __('Error') }}!
             <ul>
                 @foreach ($errors->all() as $message)
                     <li>{{ $message }}</li>
@@ -64,43 +64,56 @@
                             <div class="details __h-100">
                                 <span class="mb-2 __inline-24">{{ $product->name }}</span>
                                 <div class="d-flex flex-wrap align-items-center mb-2 pro">
-                                    <span
-                                        class="d-inline-block  align-middle mt-1 mr-md-2 mr-sm-0 pr-2 __color-FE961C">5.00</span>
+                                    <span class="d-inline-block align-middle mt-1 mr-md-2 mr-sm-0 pr-2 __color-FE961C">
+                                        @php
+                                            $averageRating = number_format($product->averageRating(), 1);
+                                            
+                                        @endphp
+                                        {{ $averageRating }}
+                                    </span>
                                     <div class="star-rating" style="margin-right: 25px;">
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
-                                        <i class="sr-star czi-star-filled active"></i>
+
+                                        @php
+                                            $rating = $averageRating;
+                                            $maxRating = 5;
+                                        @endphp
+                                        @for ($i = 1; $i <= $maxRating; $i++)
+                                            @if ($i <= $rating)
+                                                <i class="fas fa-star active" style="color: #fea569 !important;"></i>
+                                            @else
+                                                <i class="fas fa-star"></i>
+                                            @endif
+                                        @endfor
                                     </div>
                                     <span
-                                        class="font-regular font-for-tab d-inline-block font-size-sm text-body align-middle mt-1 ml-1 mr-md-2 mr-1 pl-md-2 pl-sm-1 pr-md-2 pr-sm-1">3
-                                        Reviews</span>
+                                        class="font-regular font-for-tab d-inline-block font-size-sm text-body align-middle mt-1 ml-1 mr-md-2 mr-1 pl-md-2 pl-sm-1 pr-md-2 pr-sm-1">{{ $product->countRatings() }}
+                                        {{ __('Reviews') }}</span>
                                     <span class="__inline-25"></span>
                                     <span
                                         class="font-regular font-for-tab d-inline-block font-size-sm text-body align-middle mt-1 ml-1 mr-md-2 mr-1 pl-md-2 pl-sm-1 pr-md-2 pr-sm-1">{{ $orderCount }}
-                                        Orders </span>
+                                        {{ __('Orders') }} </span>
                                     <span class="__inline-25"> </span>
                                     <span
                                         class="font-regular font-for-tab d-inline-block font-size-sm text-body align-middle mt-1 ml-1 mr-md-2 mr-0 pl-md-2 pl-sm-1 pr-md-2 pr-sm-1 text-capitalize">
-                                        {{ $wishlist }} Wish listed </span>
+                                        {{ $wishlist }} {{ __('Wish listed') }} </span>
                                 </div>
                                 <div class="mb-3">
                                     <span class="h3 font-weight-normal text-accent ">
-                                        ${{ $product->price }}
+                                        <x-currency :amount="$product->price" />
                                     </span>
-                                    <span class="ml-2 __text-12px font-regular">
-                                        (<span>Tax : </span>
-                                        <span id="set-tax-amount"></span>)
-                                    </span>
+                                    <span class="ml-2 __text-12px font-regular">(
+                                         <strike style="font-size: 15px!important;    font-weight: 800; color: #E96A6A!important;">
+                                            <span><x-currency :amount="$product->previous_price" /></span>
+                                        </strike>)
+                                     </span>
                                 </div>
                                 <form id="add-to-cart-form" method="post" action="{{ route('front.cart') }}"
                                     class="mb-2">
                                     @csrf
                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                    <div class="position-relative mr-n4 mb-2">
+                                    {{-- <div class="position-relative mr-n4 mb-2">
                                         <div class="flex-start">
-                                            <div class="product-description-label mt-2 text-body">Color:
+                                            <div class="product-description-label mt-2 text-body">{{ __('Color') }}:
                                             </div>
                                             <div>
                                                 <ul class="list-inline checkbox-color mb-1 flex-start ml-2"
@@ -128,9 +141,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row flex-start mx-0">
-                                        <div class="product-description-label text-body mt-2 pr-2">type
+                                    </div> --}}
+                                    {{-- <div class="row flex-start mx-0">
+                                        <div class="product-description-label text-body mt-2 pr-2">{{ __('type') }}
                                             :
                                         </div>
                                         <div>
@@ -153,12 +166,13 @@
                                                 </div>
                                             </ul>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="mt-2">
                                         <div class="product-quantity d-flex flex-wrap align-items-center __gap-15">
                                             <div class="d-flex align-items-center">
-                                                <div class="product-description-label text-body mt-2">Quantity:
+                                                <div class="product-description-label text-body mt-2">
+                                                    {{ __('Quantity') }}:
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center __w-160px"
                                                     style="color: #3b71de">
@@ -169,7 +183,7 @@
                                                             -
                                                         </button>
                                                     </span>
-                                                    <input type="text" name="quantity"
+                                                    <input type="text" name="quantity" id="quantity"
                                                         class="form-control input-number text-center cart-qty-field __inline-29"
                                                         placeholder="1" value="{{ old('quantity', 1) }}"
                                                         product-type="physical" min="1" max="100">
@@ -184,8 +198,8 @@
                                             </div>
                                             <div id="chosen_price_div">
                                                 <div class="d-flex justify-content-center align-items-center mr-2">
-                                                    <div class="product-description-label"><strong>Total
-                                                            price</strong> : </div>
+                                                    <div class="product-description-label"><strong  >{{ __('Total') }}
+                                                            {{ __('price') }}</strong> :  ₪ <span id="totalPrice"></span></div>
                                                     &nbsp; <strong id="chosen_price"></strong>
                                                 </div>
                                             </div>
@@ -196,22 +210,37 @@
                                         </div>
                                     </div>
                                     <div class="__btn-grp mt-2 mb-3">
-                                        <button class="btn btn-secondary element-center __iniline-26 btn-gap-right"
-                                            onclick="buy_now()" type="button">
-                                            <span class="string-limit">Buy now</span>
-                                        </button>
-                                        <button type="submit"
+                                         <button type="submit"
                                             class="btn btn--primary element-center btn-gap-right" />
-                                        <span class="string-limit">Add to cart</span>
+                                        <span class="string-limit">{{ __('Add to cart') }}</span>
                                         </button>
-                                        <a href="{{ route('front.wishlist.show', $product->id) }}"
+                                        {{-- <a href="{{ route('front.wishlist.show', $product->id) }}"
                                             class="btn __text-18px text-danger">
-                                            <i class="fa fa-heart-o " aria-hidden="true"></i>
-                                            <span class="countWishlist-3">{{ $product->wishlist->count() }}</span>
+                                            @if ($wishlist)
+                                                <i class="fa-solid fa-heart"></i>
+                                            @else
+                                                <i class="fa-regular fa-heart"></i>
+                                            @endif
+
+                                            <span class="countWishlist-3">{{ $wishlist }}</span>
+                                        </a> --}}
+                                        <a  onclick="wishlistButton({{$product->id}})"
+
+                                            class="btn __text-18px text-danger"
+                                            id="wishlistButton">
+                                            
+                                            @if ($wishlist)
+                                                <i class="fa-solid fa-heart"></i>
+                                            @else
+                                                <i class="fa-regular fa-heart"></i>
+                                            @endif
+
+                                            <span class="countWishlist-3" id="wishlistCount">{{ $wishlist }}</span>
+
                                         </a>
                                     </div>
-                                    {{-- </form> --}}
-                                    <div style="text-align:left;" class="sharethis-inline-share-buttons"></div>
+                                </form>
+                                <div style="text-align:left;" class="sharethis-inline-share-buttons"></div>
                             </div>
                         </div>
                     </div>
@@ -225,13 +254,13 @@
                                             <li class="nav-item">
                                                 <a class="nav-link __inline-27 active " href="#overview"
                                                     data-toggle="tab" role="tab">
-                                                    Overview
+                                                    {{ __('Overview') }}
                                                 </a>
                                             </li>
                                             <li class="nav-item">
                                                 <a class="nav-link __inline-27" href="#reviews" data-toggle="tab"
                                                     role="tab">
-                                                    Reviews
+                                                    {{ __('Reviews') }}
                                                 </a>
                                             </li>
                                         </ul>
@@ -244,11 +273,56 @@
                                                     <div class="row pt-2 specification">
                                                         <div class="text-body col-lg-12 col-md-12 overflow-scroll">
                                                             {{ $product->description }}
-                                                         </div>
+                                                        </div>
                                                     </div>
                                                 </div>
 
                                                 <div class="tab-pane fade" id="reviews" role="tabpanel">
+                                                    <div class="row pt-2 pb-3">
+                                                        <div class="__inline-30">
+                                                            @auth
+                                                                
+                                                             @if (!$product->hasUserRated(Auth::user()))
+                                                                <form
+                                                                    action="{{ route('rate.product', ['product' => $product]) }}"
+                                                                    method="POST">
+                                                                    @csrf
+
+                                                                    <div class="form-group">
+                                                                        <label for="rating">Rate the product:</label>
+                                                                        <select name="rating" id="rating"
+                                                                            class="form-control">
+                                                                            <option value="5">Excellent</option>
+                                                                            <option value="4">Good</option>
+                                                                            <option value="3">Average</option>
+                                                                            <option value="2">Below Average
+                                                                            </option>
+                                                                            <option value="1">Poor</option>
+                                                                        </select>
+                                                                    </div>
+
+                                                                    <div class="form-group">
+                                                                        <label for="message">Leave a message:</label>
+                                                                        <textarea name="message" id="message" class="form-control" rows="3"></textarea>
+                                                                    </div>
+
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Submit Rating</button>
+                                                                </form>
+                                                            @else
+                                                                <p>You have already rated this product.</p>
+                                                            @endif
+
+                                                            @endauth
+
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="row pb-4 mb-3">
+                                                        <div class="__inline-30">
+                                                            <span class="text-capitalize">Product Review</span>
+                                                        </div>
+                                                    </div>
                                                     <div class="row pt-2 pb-3">
                                                         <div class="col-lg-4 col-md-5 ">
                                                             <div
@@ -256,126 +330,87 @@
                                                                 <div
                                                                     class="col-12 d-flex justify-content-center align-items-center">
                                                                     <h2 class="overall_review mb-2 __inline-28">
-                                                                        3
+                                                                        @php
+                                                                            $averageRating = number_format($product->averageRating(), 1);
+                                                                        @endphp
+                                                                        {{ $averageRating }}
                                                                     </h2>
                                                                 </div>
                                                                 <div
                                                                     class="d-flex justify-content-center align-items-center star-rating ">
-                                                                    <i
-                                                                        class="czi-star-filled font-size-sm text-accent mr-1"></i>
-                                                                    <i
-                                                                        class="czi-star-filled font-size-sm text-accent mr-1"></i>
-                                                                    <i
-                                                                        class="czi-star-filled font-size-sm text-accent mr-1"></i>
-                                                                    <i
-                                                                        class="czi-star-filled font-size-sm text-accent mr-1"></i>
-                                                                    <i
-                                                                        class="czi-star-filled font-size-sm text-accent mr-1"></i>
+
+
+
+
+                                                                    <div class="star-rating"
+                                                                        style="margin-right: 25px;">
+                                                                        @php
+                                                                            $rating = $averageRating;
+                                                                            $maxRating = 5;
+                                                                        @endphp
+                                                                        @for ($i = 1; $i <= $maxRating; $i++)
+                                                                            @if ($i <= $rating)
+                                                                                <i class="fas fa-star active"
+                                                                                    style="color: #fea569 !important;"></i>
+                                                                            @else
+                                                                                <i class="fas fa-star active"></i>
+                                                                            @endif
+                                                                        @endfor
+                                                                    </div>
                                                                 </div>
                                                                 <div
                                                                     class="col-12 d-flex justify-content-center align-items-center mt-2">
                                                                     <span class="text-center">
-                                                                        3 Ratings
+                                                                        {{ $product->countRatings() }} Ratings
                                                                     </span>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-8 col-md-7 pt-sm-3 pt-md-0">
-                                                            <div class="d-flex align-items-center mb-2 font-size-sm">
-                                                                <div class="__rev-txt"><span
-                                                                        class="d-inline-block align-middle text-body">Excellent</span>
-                                                                </div>
-                                                                <div class="w-0 flex-grow">
-                                                                    <div class="progress text-body __h-5px">
-                                                                        <div class="progress-bar " role="progressbar"
-                                                                            style="background-color: #3b71de !important;width: 100%;"
-                                                                            aria-valuenow="60" aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
+
+                                                            @php
+                                                                $ratingCounts = [];
+                                                                
+                                                                for ($i = 1; $i <= 5; $i++) {
+                                                                    $ratingCounts[$i] = $ratings->where('rating', $i)->count();
+                                                                }
+                                                            @endphp
+
+                                                            @for ($i = 1; $i <= 5; $i++)
+                                                                <div
+                                                                    class="d-flex align-items-center mb-2 font-size-sm">
+                                                                    <div class="__rev-txt"><span
+                                                                            class="d-inline-block align-middle text-body">
+                                                                            @if ($i == 1)
+                                                                                Poor
+                                                                                @endif @if ($i == 2)
+                                                                                    Below Average
+                                                                                    @endif @if ($i == 3)
+                                                                                        Average
+                                                                                        @endif @if ($i == 4)
+                                                                                            Good
+                                                                                            @endif @if ($i == 5)
+                                                                                                Excellent
+                                                                                            @endif
+                                                                        </span>
+                                                                    </div>
+                                                                    <div class="w-0 flex-grow">
+                                                                        <div class="progress text-body __h-5px">
+                                                                            <div class="progress-bar "
+                                                                                role="progressbar"
+                                                                                style="background-color: #3b71de !important;width: 100%;"
+                                                                                aria-valuenow="60" aria-valuemin="0"
+                                                                                aria-valuemax="100"></div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-1 text-body">
+                                                                        <span class=" ml-3 float-right ">
+                                                                            {{ $ratingCounts[$i] }}
+                                                                        </span>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-1 text-body">
-                                                                    <span class=" ml-3 float-right ">
-                                                                        3
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                            <div
-                                                                class="d-flex align-items-center mb-2 text-body font-size-sm">
-                                                                <div class="__rev-txt"><span
-                                                                        class="d-inline-block align-middle ">Good</span>
-                                                                </div>
-                                                                <div class="w-0 flex-grow">
-                                                                    <div class="progress __h-5px">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="background-color: #3b71de !important;width: 0%; background-color: #a7e453;"
-                                                                            aria-valuenow="27" aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-1">
-                                                                    <span class="ml-3 float-right">
-                                                                        0
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                            <div
-                                                                class="d-flex align-items-center mb-2 text-body font-size-sm">
-                                                                <div class="__rev-txt"><span
-                                                                        class="d-inline-block align-middle ">Average</span>
-                                                                </div>
-                                                                <div class="w-0 flex-grow">
-                                                                    <div class="progress __h-5px">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="background-color: #3b71de !important;width: 0%; background-color: #ffda75;"
-                                                                            aria-valuenow="17" aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-1">
-                                                                    <span class="ml-3 float-right">
-                                                                        0
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                            <div
-                                                                class="d-flex align-items-center mb-2 text-body font-size-sm">
-                                                                <div class="__rev-txt "><span
-                                                                        class="d-inline-block align-middle">Below
-                                                                        Average</span>
-                                                                </div>
-                                                                <div class="w-0 flex-grow">
-                                                                    <div class="progress __h-5px">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="background-color: #3b71de !important;width: 0%; background-color: #fea569;"
-                                                                            aria-valuenow="9" aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-1">
-                                                                    <span class="ml-3 float-right">
-                                                                        0
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                            <div
-                                                                class="d-flex align-items-center text-body font-size-sm">
-                                                                <div class="__rev-txt"><span
-                                                                        class="d-inline-block align-middle ">Poor</span>
-                                                                </div>
-                                                                <div class="w-0 flex-grow">
-                                                                    <div class="progress __h-5px">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="background-color: #3b71de !important;backbround-color:#3b71de;width: 0%;"
-                                                                            aria-valuenow="4" aria-valuemin="0"
-                                                                            aria-valuemax="100"></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-1">
-                                                                    <span class="ml-3 float-right">
-                                                                        0
-                                                                    </span>
-                                                                </div>
-                                                            </div>
+                                                            @endfor
+
                                                         </div>
                                                     </div>
                                                     <div class="row pb-4 mb-3">
@@ -385,6 +420,68 @@
                                                     </div>
                                                     <div class="row pb-4">
                                                         <div class="col-12" id="product-review-list">
+
+
+
+
+
+
+                                                            @foreach ($ratings as $rating)
+                                                                <div class="row product-review d-flex">
+                                                                    <div class="col-md-3 d-flex mb-3 pr-5">
+                                                                        <div class="media media-ie-fix mr-4 pr-2">
+                                                                            <img class="rounded-circle __img-64 object-cover"
+                                                                                onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
+                                                                                src="{{ $rating->user->image_path }}"
+                                                                                alt="{{ $rating->user->name }}">
+                                                                            <div class="media-body pl-3 text-body">
+                                                                                <span
+                                                                                    class="font-size-sm mb-0 text-body"
+                                                                                    style="font-weight: 700;font-size: 12px;">{{ $rating->user->name }}</span>
+                                                                                <div>
+                                                                                    <div class="mr-2"
+                                                                                        style="display: flex">
+                                                                                        @for ($i = 1; $i <= 5; $i++)
+                                                                                            @if ($i <= $rating->rating)
+                                                                                                <i class="fas fa-star active"
+                                                                                                    style="color: #fea569 !important;"></i>
+                                                                                            @else
+                                                                                                <i
+                                                                                                    class="fas fa-star active"></i>
+                                                                                            @endif
+                                                                                        @endfor
+                                                                                    </div>
+                                                                                    <div class="text-body"
+                                                                                        style="font-weight: 400;font-size: 15px;">
+                                                                                        {{ $rating->rating }}/5</div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-7">
+                                                                        <p class="mb-3 text-body __text-sm"
+                                                                            style="word-wrap:break-word;">
+                                                                            {{ $rating->message }}</p>
+                                                                    </div>
+                                                                    <div class="col-md-2 text-body">
+                                                                        <span
+                                                                            style="float: right;font-weight: 400;font-size: 13px;">{{ $rating->created_at->format('M-d-Y') }}</span>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                         </div>
                                                         <div class="col-12">
                                                             <div
@@ -411,7 +508,7 @@
                                 <img class="mr-2 __img-20"
                                     src="https://6valley.6amtech.com/public/assets/front-end/png/Payment.png"
                                     alt="">
-                                <span>Safe Payment</span>
+                                <span>{{ __('Safe Payment') }}</span>
                             </div>
                         </div>
                         <div class="shipping-details-bottom-border">
@@ -419,7 +516,7 @@
                                 <img class="mr-2 __img-20"
                                     src="https://6valley.6amtech.com/public/assets/front-end/png/money.png"
                                     alt="">
-                                <span>7 Days Return Policy</span>
+                                <span>{{ __('7 Days Return Policy') }}</span>
                             </div>
                         </div>
                         <div class="shipping-details-bottom-border">
@@ -427,7 +524,7 @@
                                 <img class="mr-2 __img-20"
                                     src="https://6valley.6amtech.com/public/assets/front-end/png/Genuine.png"
                                     alt="">
-                                <span>100% Authentic Products</span>
+                                <span>{{ __('100% Authentic Products') }}</span>
                             </div>
                         </div>
                     </div>
@@ -436,8 +533,7 @@
                             <div class="col-12 position-relative">
                                 <div class="d-flex __seller-author align-items-center">
                                     <div>
-                                        <img class="__img-60 img-circle"
-                                            src="{{ $product->store->image_path }}"
+                                        <img class="__img-60 img-circle" src="{{ $product->store->image_path }}"
                                             onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'"
                                             alt="">
                                     </div>
@@ -445,24 +541,11 @@
                                         <h6>
                                             {{ $product->store->name }}
                                         </h6>
-                                        <span>Seller info</span>
+                                        <span>{{ __('Seller info') }}</span>
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center">
-                                    <a href="https://6valley.6amtech.com/customer/auth/login">
-                                        <div class="__chat-seller-btn" style="color:#3b71de;">
-                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M12.25 0.875C12.4821 0.875 12.7046 0.967187 12.8687 1.13128C13.0328 1.29538 13.125 1.51794 13.125 1.75V8.75C13.125 8.98206 13.0328 9.20462 12.8687 9.36872C12.7046 9.53281 12.4821 9.625 12.25 9.625H3.86225C3.39816 9.6251 2.95311 9.80954 2.625 10.1378L0.875 11.8878V1.75C0.875 1.51794 0.967187 1.29538 1.13128 1.13128C1.29538 0.967187 1.51794 0.875 1.75 0.875H12.25ZM1.75 0C1.28587 0 0.840752 0.184374 0.512563 0.512563C0.184374 0.840752 0 1.28587 0 1.75L0 12.9439C1.8388e-05 13.0304 0.0257185 13.1151 0.0738476 13.187C0.121977 13.259 0.190371 13.315 0.270374 13.3481C0.350378 13.3812 0.438393 13.3898 0.523282 13.3728C0.60817 13.3558 0.686114 13.314 0.74725 13.2528L3.24362 10.7564C3.40768 10.5923 3.6302 10.5 3.86225 10.5H12.25C12.7141 10.5 13.1592 10.3156 13.4874 9.98744C13.8156 9.65925 14 9.21413 14 8.75V1.75C14 1.28587 13.8156 0.840752 13.4874 0.512563C13.1592 0.184374 12.7141 0 12.25 0L1.75 0Z"
-                                                    fill="#3b71de" />
-                                                <path
-                                                    d="M4.375 5.25C4.375 5.48206 4.28281 5.70462 4.11872 5.86872C3.95462 6.03281 3.73206 6.125 3.5 6.125C3.26794 6.125 3.04538 6.03281 2.88128 5.86872C2.71719 5.70462 2.625 5.48206 2.625 5.25C2.625 5.01794 2.71719 4.79538 2.88128 4.63128C3.04538 4.46719 3.26794 4.375 3.5 4.375C3.73206 4.375 3.95462 4.46719 4.11872 4.63128C4.28281 4.79538 4.375 5.01794 4.375 5.25ZM7.875 5.25C7.875 5.48206 7.78281 5.70462 7.61872 5.86872C7.45462 6.03281 7.23206 6.125 7 6.125C6.76794 6.125 6.54538 6.03281 6.38128 5.86872C6.21719 5.70462 6.125 5.48206 6.125 5.25C6.125 5.01794 6.21719 4.79538 6.38128 4.63128C6.54538 4.46719 6.76794 4.375 7 4.375C7.23206 4.375 7.45462 4.46719 7.61872 4.63128C7.78281 4.79538 7.875 5.01794 7.875 5.25ZM11.375 5.25C11.375 5.48206 11.2828 5.70462 11.1187 5.86872C10.9546 6.03281 10.7321 6.125 10.5 6.125C10.2679 6.125 10.0454 6.03281 9.88128 5.86872C9.71719 5.70462 9.625 5.48206 9.625 5.25C9.625 5.01794 9.71719 4.79538 9.88128 4.63128C10.0454 4.46719 10.2679 4.375 10.5 4.375C10.7321 4.375 10.9546 4.46719 11.1187 4.63128C11.2828 4.79538 11.375 5.01794 11.375 5.25Z"
-                                                    fill="#3b71de" />
-                                            </svg>
-                                            <span>Chat</span>
-                                        </div>
-                                    </a>
+                                    
                                 </div>
                             </div>
                             <div class="col-12 msg-option mt-2" id="msg-option">
@@ -471,10 +554,10 @@
                                     <textarea shop-id="1" class="chatInputBox form-control" id="chatInputBox" rows="5"> </textarea>
                                     <div class="d-flex mt-2 __gap-15">
                                         <button class="btn btn-secondary text-white d-block w-47"
-                                            id="cancelBtn">Cancel
+                                            id="cancelBtn">{{ __('Cancel') }}
                                         </button>
                                         <button class="btn btn-success text-white d-block w-47"
-                                            id="sendBtn">Send</button>
+                                            id="sendBtn">{{ __('Send') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -487,10 +570,10 @@
                                                 <span
                                                     style="color: #3b71de;font-weight: 700;
                                                         font-size: 26px;">
-                                                    9
+                                                    {{$StoreCountRation}}
                                                 </span><br>
                                                 <span class="__text-12px">
-                                                    Reviews
+                                                    {{ _('Reviews') }}
                                                 </span>
                                             </div>
                                         </div>
@@ -505,7 +588,7 @@
                                                     {{ $product->store->products->count() }}
                                                 </span><br>
                                                 <span class="__text-12px">
-                                                    Products
+                                                    {{ __('Products') }}
                                                 </span>
                                             </div>
                                         </div>
@@ -514,12 +597,12 @@
                             </div>
                             <div class="col-12 mt-3">
                                 <div>
-                                    <a href="{{ route('front.sellers.show',$product->store->id) }}"
+                                    <a href="{{ route('front.sellers.show', $product->store->id) }}"
                                         class="w-100 d-block text-center">
                                         <button class="btn w-100 d-block text-center"
                                             style="background: #3b71de;color:#ffffff">
                                             <i class="fa fa-shopping-bag" aria-hidden="true"></i>
-                                            Visit Store
+                                            {{ __('Visit Store') }}
                                         </button>
                                     </a>
                                 </div>
@@ -529,26 +612,32 @@
                     <div class="px-3 py-3">
                         <div class="row d-flex justify-content-center">
                             <span class="text-center __text-16px font-bold">
-                                More From The Store
+                                {{ __('More From The Store') }}
                             </span>
                         </div>
                     </div>
                     <div>
                         @foreach ($product->store->products()->take(4)->get() as $item)
-                            <div class="flash_deal_product rtl" style="cursor: pointer; height:155px; margin-bottom:10px;"
-                                onclick="location.href='{{route('front.products.show',$item->id) }}'">
+                            <div class="flash_deal_product rtl"
+                                style="cursor: pointer; height:155px; margin-bottom:10px;"
+                                onclick="location.href='{{ route('front.products.show', $item->id) }}'">
                                 <div class="d-flex" style="position:absolute;z-index:2;">
-                                    <span class="for-discoutn-value p-1 pl-2 pr-2" style="border-radius:5px 0px;">
-                                        5%
-                                        Off
+                                    @php
+                                        $previousPrice = (float) ($item->previous_price ?? 0);
+                                        $discountValue = $previousPrice - (float) ($item->price ?? 0);
+                                        $discountPercentage = $previousPrice > 0
+                                            ? ($discountValue / $previousPrice) * 100
+                                            : 0;
+                                    @endphp
+                                    <span class="for-discoutn-value p-1 pl-2 pr-2">
+                                        {{ number_format($discountPercentage, 0) }}% {{ __('Off')}}
                                     </span>
                                 </div>
                                 <div class=" d-flex" style="">
                                     <div class=" d-flex align-items-center justify-content-center"
                                         style="padding-left:14px;padding-top:14px;">
                                         <div class="flash-deals-background-image" style="background: #3b71de10">
-                                            <img class="__img-125px"
-                                                src="{{ $item->image_path }}"
+                                            <img class="__img-125px" src="{{ $item->image_path }}"
                                                 onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'" />
                                         </div>
                                     </div>
@@ -560,30 +649,45 @@
                                                 </span>
                                             </div>
                                             <div class="flash-product-review">
-                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                <i class="sr-star czi-star" style="color:#fea569 !important"></i>
+
+                                                @php
+                                                    $averageRating = number_format($item->averageRating(), 1);
+                                                    
+                                                @endphp
+
+                                                @php
+                                                    $rating = $averageRating;
+                                                    $maxRating = 5;
+                                                @endphp
+
+                                                @for ($i = 1; $i <= $maxRating; $i++)
+                                                    @if ($i <= $rating)
+                                                        <i class="fas fa-star active"
+                                                            style="color: #fea569 !important;"></i>
+                                                    @else
+                                                        <i class="fas fa-star"></i>
+                                                    @endif
+                                                @endfor
+
                                                 <label class="badge-style2">
-                                                    ( 0 )
+                                                    ( {{ $item->countRatings() }} )
                                                 </label>
                                             </div>
                                             <div>
                                                 <strike style="font-size: 12px!important;color: #E96A6A!important;">
-                                                    $450.0
+                                                    <x-currency :amount="$item->previous_price" />
                                                 </strike>
                                             </div>
                                             <div class="flash-product-price">
-                                                ${{ $item->price }}
+                                                <x-currency :amount="$item->price" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         @endforeach
- 
-                        
+
+
                     </div>
                 </div>
             </div>
@@ -592,13 +696,12 @@
         <div class="container  mb-3 rtl" style="text-align: left;">
             <div class="row flex-between">
                 <div class="text-capitalize font-bold __text-30px" style="margin-left: 5px;">
-                    <span>Similar products</span>
+                    <span>{{ __('Similar products') }}</span>
                 </div>
                 <div class="view_all d-flex justify-content-center align-items-center">
                     <div>
                         <a class="text-capitalize view-all-text" style="color:#3b71de !important;margin-right: 8px;"
-                            href="https://6valley.6amtech.com/products?id=11&amp;data_from=category&amp;page=1">View
-                            all
+                            href="https://6valley.6amtech.com/products?id=11&amp;data_from=category&amp;page=1">{{ __('View all') }}
                             <i class="czi-arrow-right ml-1 mr-n1"></i>
                         </a>
                     </div>
@@ -607,69 +710,14 @@
 
 
             <div class="row mt-4">
-                     @foreach ($similar_products as $product)
-                        <div class="col-xl-2 col-sm-2 col-md-2 col-lg-2 col-6">
-                            <div>
-                                <div class="product-single-hover">
-                                    <div class="overflow-hidden position-relative">
-                                        <div class=" inline_product clickable d-flex justify-content-center"
-                                            style="background:#3b71de10;">
-                                            <div class="d-flex">
-                                                <span class="for-discoutn-value p-1 pl-2 pr-2">
-                                                    10%
-                                                    Off
-                                                </span>
-                                            </div>
-                                            <div class="d-flex d-block">
-                                                <a href="https://6valley.6amtech.com/product/comic-book-pdf-VZQshl">
-                                                    <img src="{{ $product->image_path }}"
-                                                        onerror="this.src='https://6valley.6amtech.com/public/assets/front-end/img/image-place-holder.png'">
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="single-product-details">
-                                            <div class="text-left pl-3">
-                                                <a href="{{ $product->permalink }}">
-                                                    {{ $product->name }}
-                                                </a>
-                                            </div>
-                                            <div class="rating-show justify-content-between text-center">
-                                                <span class="d-inline-block font-size-sm text-body">
-                                                    <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                    <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                    <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                    <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                    <i class="sr-star czi-star" style="color:#fea569 !important"></i>
-                                                    <label class="badge-style">( 0 )</label>
-                                                </span>
-                                            </div>
-                                            <div class="justify-content-between text-center">
-                                                <div class="product-price text-center">
-                                                    <strike
-                                                        style="font-size: 12px!important;color: #E96A6A!important;">
-                                                        $500.0
-                                                    </strike><br>
-                                                    <span class="text-accent">
-                                                        <x-currency :amount="$product->price" />
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="text-center quick-view">
-                                            <a class="btn btn--primary btn-sm"
-                                                style="margin-top:0px;padding-top:5px;padding-bottom:5px;padding-left:10px;padding-right:10px;"
-                                                href="javascript:" onclick="quickView('54')">
-                                                <i class="czi-eye align-middle mr-1"></i>
-                                                Quick View
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+                @foreach ($similar_products as $product)
+                    <div class="col-xl-2 col-sm-2 col-md-2 col-lg-2 col-6">
+                        <x-product-card :product="$product" />
 
-                    
+                    </div>
+                @endforeach
+
+
             </div>
         </div>
         <div class="modal fade rtl" id="show-modal-view" tabindex="-1" role="dialog"
@@ -700,7 +748,117 @@
     </style>
 
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script>
+        // Get the form element
+        var addToCartForm = document.getElementById('add-to-cart-form');
 
+        // Add a submit event listener to the form
+        addToCartForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get the product ID and quantity from the form
+            var productId = document.querySelector('input[name="product_id"]').value;
+            var quantity = document.querySelector('input[name="quantity"]').value;
+
+            // Make a POST request using Axios
+            axios.post('/front/cart', {
+                    product_id: productId,
+                    quantity: quantity
+                })
+                .then(function(response) {
+                    console.log(response.data);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Added To Cart Is Successfully',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 3000,
+                    });
+                })
+                .catch(function(error) {
+                    console.log(error.response.data);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Added To Cart Is Failed',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 3000,
+                    });
+                });
+        });
+    </script>
+
+<script>
+    // Get the initial quantity value from the input field
+    var quantityInput = document.getElementById('quantity');
+    var quantity = parseInt(quantityInput.value);
+
+    // Get the price value from the Laravel variable
+    var price = {{ $product->price }}; // Assuming $price is the Laravel variable containing the price value
+
+    // Calculate the total price based on the initial quantity
+    var totalPrice = quantity * price;
+
+    // Update the content of the <span> element with the initial total price
+    document.getElementById('totalPrice').textContent = totalPrice.toFixed(2); // Assuming you want to display the price with 2 decimal places
+
+    // Add an event listener to detect changes in the quantity input field
+    quantityInput.addEventListener('change', function() {
+        // Update the quantity value
+        quantity = parseInt(this.value);
+
+        // Recalculate the total price
+        totalPrice = quantity * price;
+
+        // Update the content of the <span> element with the new total price
+        document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+    });
+</script>
+
+<script>
+ function wishlistButton($id) {
+
+ 
+         // Make an Axios POST request to the wishlist route
+        axios.get(`/front/wishlist/${$id}`) 
+            .then(function(response) {
+                // Toggle the heart icon based on the response
+                
+                Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: response.data.data ,
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000,
+                });
+
+             })
+            .catch(function(error) {
+                console.log(error);
+
+                Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'added into wishlist Is Failed',
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000,
+                });
+            });
+
+    };
+</script>
+
+ 
 
 </x-layout-front>

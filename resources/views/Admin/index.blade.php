@@ -1,5 +1,5 @@
 <x-layout-admin>
-    
+
  							<!--begin::Toolbar-->
                              <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
 								<!--begin::Toolbar container-->
@@ -119,7 +119,7 @@
 							</div>
 
                             									<!--begin::Row-->
-									 
+
 									<!--end::Row-->
 
 
@@ -151,8 +151,8 @@
                                                 </a>
                                                 <!--end::Statistics Widget 5-->
                                             </div>
-									
-											@if (Auth::user()->type == 'admin')
+
+											{{-- @if (Auth::user()->type == 'admin') --}}
 												<div class="col-xl-3">
 													<!--begin::Statistics Widget 5-->
 													<a href="#" class="card bg-dark hoverable card-xl-stretch mb-xl-8">
@@ -176,7 +176,7 @@
 													</a>
 													<!--end::Statistics Widget 5-->
 												</div>
-											@endif
+											{{-- @endif --}}
                                             <div class="col-xl-3">
                                                 <!--begin::Statistics Widget 5-->
                                                 <a href="#" class="card bg-warning hoverable card-xl-stretch mb-xl-8">
@@ -204,7 +204,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body" style="display: flex;align-items: center;">
                                                         <div class="icon-wrapper" style="flex-grow: 1;margin-right: 10px;">
-                                                            <div class="text-gray-100 fw-bold fs-2 mb-2 mt-5"><x-currency :amount="$orders->sum('total')" />  </div>
+                                                            <div class="text-gray-100 fw-bold fs-2 mb-2 mt-5">$ {{ $orders->sum('total')}}  </div>
                                                             <div class="fw-semibold text-gray-100">Total Price</div>
                                                         </div>
                                                         <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm008.svg-->
@@ -336,42 +336,15 @@
                                          </div>
                                         <!--end::Row-->
 
-                                        <div class="row">
-                                            <div class="col-md-12"> 
-                                                <div class="card card-xl-stretch mb-5 mb-xl-8">
-                                                    <!--begin::Header-->
-                                                    <div class="card-header border-0 pt-5">
-                                                        <h3 class="card-title align-items-start flex-column">
-                                                            <span class="card-label fw-bold fs-3 mb-1">Recent Orders</span>
-                                                            <span class="text-muted fw-semibold fs-7">More than 500 new orders</span>
-                                                        </h3>
-                                                        <!--begin::Toolbar-->
-                                                        <div class="card-toolbar" data-kt-buttons="true">
-                                                            <a class="btn btn-sm btn-color-muted btn-active btn-active-primary active px-4 me-1" id="kt_charts_widget_2_year_btn">Year</a>
-                                                            <a class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4 me-1" id="kt_charts_widget_2_month_btn">Month</a>
-                                                            <a class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4" id="kt_charts_widget_2_week_btn">Week</a>
-                                                        </div>
-                                                        <!--end::Toolbar-->
-                                                    </div>
-                                                    <!--end::Header-->
-                                                    <!--begin::Body-->
-                                                    <div class="card-body">
-                                                        <!--begin::Chart-->
-                                                        <div id="kt_charts_widget_2_chart" style="height: 350px"></div>
-                                                        <!--end::Chart-->
-                                                    </div>
-                                                    <!--end::Body-->
-                                                </div>
-                                            </div>
-                                        </div>
+
         </div>
     </div>
 
     											<!--begin::Charts Widget 2-->
-                                               
+
                                                 <!--end::Charts Widget 2-->
-    
-    
+
+
 
     		<!--begin::Chat drawer-->
 		<div id="kt_shopping_cart" class="bg-body" data-kt-drawer="true" data-kt-drawer-name="cart" data-kt-drawer-activate="true" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'300px', 'md': '500px'}" data-kt-drawer-direction="end" data-kt-drawer-toggle="#kt_drawer_shopping_cart_toggle" data-kt-drawer-close="#kt_drawer_shopping_cart_close">
@@ -763,7 +736,7 @@
 		</div>
 		<!--end::Chat drawer-->
 
- 
+
 							<!--end::Toolbar-->
 							<!--begin::Content-->
 							<div id="kt_app_content" class="app-content flex-column-fluid">
@@ -771,7 +744,7 @@
 								<div id="kt_app_content_container" class="app-container container-xxl">
 									<!--begin::Row-->
 									<div class="row g-5 g-xl-8">
-								 
+
 										<div class="col-xl-6">
 											<!--begin::List Widget 2-->
 											<div class="card card-xl-stretch mb-xl-8">
@@ -881,25 +854,25 @@
 														</div>
                                                         <div class="d-flex align-items-center">
                                                             <div class="me-6">
-                                                                 <span class="text-gray-800 fw-bold"> Prices :<x-currency :amount="$customers->total_price" /> </span>
+                                                                 <span class="text-gray-800 fw-bold"> Prices $ {{ $customers->total_price }} </span>
                                                             </div>
-                                                            
+
                                                         </div>
 														<!--end::Text-->
 													</div>
-                                                                                                            
+
                                                     @endforeach
 
 													<!--end::Item-->
 
-                                                    
+
 													<!--end::Item-->
 												</div>
 												<!--end::Body-->
 											</div>
 											<!--end::List Widget 2-->
 										</div>
-                                                                                
+
 										<div class="col-xl-6">
 											<!--begin::List Widget 8-->
 											<div class="card card-xl-stretch mb-5 mb-xl-8">
@@ -926,7 +899,7 @@
 															<!--end::Svg Icon-->
 														</button>
 														<!--begin::Menu 3-->
-													 
+
 														<!--end::Menu 3-->
 														<!--end::Menu-->
 													</div>
@@ -936,7 +909,7 @@
 												<div class="card-body pt-3">
 													<!--begin::Item-->
                                                     @foreach ($mostFrequentStores as $stor)
-                                                        
+
 													<div class="d-flex align-items-sm-center mb-7">
 														<!--begin::Symbol-->
 														<div class="symbol symbol-60px symbol-2by3 me-4">
@@ -954,9 +927,9 @@
 															<!--begin::Section-->
 															<div class="d-flex align-items-center">
 																<div class="me-6">
- 																	<span class="text-gray-800 fw-bold">Prices :<x-currency :amount="$stor->total_price" /> </span>
+ 																	<span class="text-gray-800 fw-bold">Prices : $ {{ $stor->total_price }}  </span>
 																</div>
-																
+
 															</div>
 															<!--end::Section-->
 														</div>
@@ -964,7 +937,7 @@
 													</div>
 					                                @endforeach
 
-                                                    
+
 													<!--end::Item-->
 												</div>
 												<!--end::Body-->
@@ -972,17 +945,17 @@
 											<!--end::List Widget 8-->
 										</div>
 
-							 
+
 									</div>
 									<!--end::Row-->
-						 
+
 									<!--end::Row-->
 									<!--begin::Row-->
-								 
+
 									<!--end::Row-->
 									<!--begin::Row-->
-									
-                                    
+
+
 									<!--end::Row-->
 								</div>
 								<!--end::Content container-->

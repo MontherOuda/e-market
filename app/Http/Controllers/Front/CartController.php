@@ -15,19 +15,25 @@ class CartController extends Controller
     public function index()
     {
 
-        $cart = Cart::where('cookie_id','=', $this->getCookieId())->get();
 
+
+        $cart = Cart::where('cookie_id', $this->getCookieId())->get();
+
+        $total = $cart->sum(function ($item) {
+            return $item->quantity * $item->product->price;
+        });
 
         return view('Front.carts.index',[
-            'cart' => $cart
+            'cart' => $cart,
+            'total' => $total,
         ]);
-    }   
- 
-    
-    
-     
-    
-    
+    }
+
+
+
+
+
+
     /**
      * Store a newly created resource in storage.
      */
@@ -48,8 +54,8 @@ class CartController extends Controller
             'product_id' => $request->input('product_id'),
         ])->first();
 
-        
-        
+
+
         if ($cart) {
             $cart->update([
                 'user_id' => Auth::id(),

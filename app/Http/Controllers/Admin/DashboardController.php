@@ -18,33 +18,33 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        if (Auth::user()->type == "seller") {
-            $seller = Auth::user();
-            $store = Store::where('user_id', $seller->id)->first();
+        // if (Auth::user()->type == "seller") {
+        //     $seller = Auth::user();
+        //     $store = Store::where('user_id', $seller->id)->first();
 
-             $orders = Order::where('store_id', $store->id)->get();
-             
-            $products = Product::where('store_id', $store->id)->get();
-            $total_customers = Order::where('store_id', $store->id)->distinct('user_id')->count('user_id');
-            $countPendingOrders = Order::where('store_id', $store->id)->where('status', 'Pending')->count();
-            $countProcessingOrders = Order::where('store_id', $store->id)->where('status', 'Processing')->count();
-            $countFailedOrders = Order::where('store_id', $store->id)->where('status', 'Failed')->count();
-            $countDeliveringOrders = Order::where('store_id', $store->id)->where('status', 'Delivering')->count();
-            $countCompletedOrders = Order::where('store_id', $store->id)->where('status', 'Completed')->count();
+        //      $orders = Order::where('store_id', $store->id)->get();
 
-            // top 5 Customers in store
-            $mostFrequentCustomers = Order::join('users', 'orders.user_id', '=', 'users.id')
-            ->where('orders.store_id', $store->id) // Add condition for store_id
-            ->select('users.id', 'users.name', 'users.image', DB::raw('COUNT(orders.id) as total_orders'), DB::raw('SUM(orders.total) as total_price'))
-            ->groupBy('users.id', 'users.name', 'users.image')
-            ->orderBy('total_orders', 'desc')
-            ->take(5)
-            ->get();
-        
-        }
+        //     $products = Product::where('store_id', $store->id)->get();
+        //     $total_customers = Order::where('store_id', $store->id)->distinct('user_id')->count('user_id');
+        //     $countPendingOrders = Order::where('store_id', $store->id)->where('status', 'Pending')->count();
+        //     $countProcessingOrders = Order::where('store_id', $store->id)->where('status', 'Processing')->count();
+        //     $countFailedOrders = Order::where('store_id', $store->id)->where('status', 'Failed')->count();
+        //     $countDeliveringOrders = Order::where('store_id', $store->id)->where('status', 'Delivering')->count();
+        //     $countCompletedOrders = Order::where('store_id', $store->id)->where('status', 'Completed')->count();
 
-        if (Auth::user()->type == "admin") {
-            $admin = Auth::user();
+        //     // top 5 Customers in store
+        //     $mostFrequentCustomers = Order::join('users', 'orders.user_id', '=', 'users.id')
+        //     ->where('orders.store_id', $store->id) // Add condition for store_id
+        //     ->select('users.id', 'users.name', 'users.image', DB::raw('COUNT(orders.id) as total_orders'), DB::raw('SUM(orders.total) as total_price'))
+        //     ->groupBy('users.id', 'users.name', 'users.image')
+        //     ->orderBy('total_orders', 'desc')
+        //     ->take(5)
+        //     ->get();
+
+        // }
+
+        // if (Auth::user()->type == "admin") {
+            // $admin = Auth::user();
             $orders = Order::all();
             $stores = Store::all();
             $products = Product::all();
@@ -62,12 +62,12 @@ class DashboardController extends Controller
             ->orderBy('total_orders', 'desc')
             ->take(5)
             ->get();
-        
-        }
 
-        
+        // }
 
-         
+
+
+
 
     // top 5 Stores in all store
 

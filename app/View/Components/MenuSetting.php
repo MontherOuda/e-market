@@ -4,16 +4,19 @@ namespace App\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class MenuSetting extends Component
 {
+
+
+    
     /**
      * Create a new component instance.
      */
     public function __construct()
     {
-        //
     }
 
     /**

@@ -1,34 +1,34 @@
 <div id="cart_items">
     <div class="navbar-tool dropdown ml-md-3" style="margin-right: 6px">
-        <a class="navbar-tool-icon-box bg-secondary dropdown-toggle" href="https://6valley.6amtech.com/shop-cart">
+        <a class="navbar-tool-icon-box bg-secondary dropdown-toggle" href="{{ route('front.cart') }}">
             <span class="navbar-tool-label">
                 {{ $cart->count()}}
             </span>
             <i class="fa-solid fa-cart-shopping navbar-tool-icon" style="margin-top: 14px;"></i>
          </a>
-        <a class="navbar-tool-text ml-2" href="{{ route('front.cart') }}"><small>My cart</small>
+        <a class="navbar-tool-text ml-2" href="{{ route('front.cart') }}"><small>{{ __('My cart')}}</small>
             <x-currency :amount="$total" />
         </a>
-                
-        @if (!$cart->count())        
+
+        @if (!$cart->count())
             <div class="dropdown-menu dropdown-menu-right __w-20rem ">
                 <div class="widget widget-cart px-3 pt-2 pb-3">
                     <div class="widget-cart-item">
-                        <h6 class="text-danger text-center m-0"><i class="fa fa-cart-arrow-down"></i> Empty Cart
+                        <h6 class="text-danger text-center m-0"><i class="fa fa-cart-arrow-down"></i> {{ __('Empty Cart')}}
                         </h6>
                     </div>
                 </div>
             </div>
         @else
-            <div class="dropdown-menu dropdown-menu-right __w-20rem ">
+            <div class="dropdown-menu dropdown-menu-right __w-20rem " id="open_the_cart">
                 <div class="widget widget-cart px-3 pt-2 pb-3">
-    
+
                     <div class="__h-15rem" data-simplebar data-simplebar-auto-hide="false">
                         @foreach ($cart as $item)
 
                         <div class="widget-cart-item pb-2">
-    
-    
+
+
                             <form action="{{ route('front.cart.destroy',$item->id)}}" method="post">
                                 @csrf
                                 @method('delete')
@@ -36,7 +36,7 @@
                                 background: transparent;" type="submit"><span aria-hidden="true">&times;</span></button>
                             </form>
 
-                                
+
                                 <div class="media">
                                     <a class="d-block mr-2"
                                         href="{{  $item->product->permalink  }}">
@@ -50,8 +50,8 @@
                                             <a
                                                 href="{{  $item->product->permalink  }}">{{ $item->product->name }}...</a>
                                         </h6>
-                                        <span class="__text-14px">color : Black</span><br>
-                                        <span class="__text-14px">size : s</span><br>
+                                        <span class="__text-14px">{{ __('color : Black')}}</span><br>
+                                        <span class="__text-14px">{{ __('size')}} : s</span><br>
                                         <div class="widget-product-meta">
                                             <span class="text-muted mr-2">x {{ $item->quantity }}</span>
                                             <span class="text-accent mr-2">
@@ -70,17 +70,17 @@
                     <hr>
                     <div class="d-flex flex-wrap justify-content-between align-items-center py-3">
                         <div class="font-size-sm mr-2 float-right py-2 ">
-                            <span class="">Total :</span>
+                            <span class="">{{ __('Total')}} :</span>
                             <span class="text-accent font-size-base ml-1">
                                 <x-currency :amount="$total" />
                             </span>
                         </div>
                         <a class="btn btn-outline-secondary btn-sm" href="{{ route('front.cart') }}">
-                            Expand cart<i class="czi-arrow-right ml-1 mr-n1"></i>
+                            {{ __('Expand cart')}} <i class="fa-solid fa-chevron-right ml-1 mr-n1"></i>
                         </a>
                     </div>
                     <a class="btn btn--primary btn-sm btn-block" href="{{ route('front.checkout') }}">
-                        <i class="czi-card mr-2 font-size-base align-middle"></i>Checkout
+                       <i class="fa-solid fa-credit-card mr-2 font-size-base align-middle"></i>{{ __('Checkout')}}
                     </a>
                 </div>
             </div>

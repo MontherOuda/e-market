@@ -5,14 +5,14 @@
 
     <x-slot:header>
         <div class="container text-center">
-            <h3 class="headerTitle my-3">Order Details</h3>
+            <h3 class="headerTitle my-3">{{ __('Order Details')}}</h3>
         </div>
 
     </x-slot:header>
     @if ($errors->any())
         <div class="alert alert-danger alert-dismissible">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
-            <h5><i class="icon fas fa-ban"></i> Alert!</h5>
+            <h5><i class="icon fas fa-ban"></i> {{ __('Alert!')}}</h5>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -25,7 +25,7 @@
         <div class="row">
             <div class="col-md-6 mb-4">
                 <a class="page-link" href="{{ route('front.orders.index')}}">
-                    <i class="czi-arrow-left mr-2"></i>Back
+                    <i class="czi-arrow-left mr-2"></i>{{ __('Back')}}
                 </a>
             </div>
         </div>
@@ -39,7 +39,7 @@
                                     <div class="order_table_info_div_1 py-2">
                                         <span class="d-block spandHeadO" style="    color: #fff!important;
                                         font-weight: 400;
-                                        font-size: 13px;">Order no: </span>
+                                        font-size: 13px;">{{ __('Order no')}}: </span>
                                     </div>
                                     <div class="order_table_info_div_2">
                                         <span class="spanTr" style="color: #fff;
@@ -53,7 +53,7 @@
                                     <div class="order_table_info_div_1 py-2">
                                         <span class="d-block spandHeadO" style="    color: #fff!important;
                                         font-weight: 400;
-                                        font-size: 13px;">Order date: </span>
+                                        font-size: 13px;">{{ __('Order date')}}: </span>
                                     </div>
                                     <div class="order_table_info_div_2">
                                         <span class="spanTr" style="color: #fff;
@@ -67,7 +67,7 @@
                                     <div class="order_table_info_div_1 py-2">
                                         <span class="d-block spandHeadO" style="    color: #fff!important;
                                         font-weight: 400;
-                                        font-size: 13px;">Shipping address: </span>
+                                        font-size: 13px;">{{ __('Shipping address')}}: </span>
                                     </div>
                                     <div class="order_table_info_div_2">
                                         <span class="spanTr" style="color: #fff;
@@ -83,7 +83,7 @@
                                     <div class="order_table_info_div_1 py-2">
                                         <span class="d-block spandHeadO" style="    color: #fff!important;
                                         font-weight: 400;
-                                        font-size: 13px;">Billing address: </span>
+                                        font-size: 13px;">{{ __('Billing address')}}: </span>
                                     </div>
                                     <div class="order_table_info_div_2">
                                         <span class="spanTr" style="color: #fff;
@@ -113,8 +113,8 @@
                 <table class="table table-borderless" style="min-width:720px">
                     <tbody>
                         @foreach ($order->items as $item)
-                            
- 
+
+
                             <tr>
                                 <td class="col-2 for-tab-img">
                                     <img class="d-block"
@@ -124,14 +124,14 @@
                                 </td>
                                 <td class="col-10 for-glaxy-name __vertical-middle">
                                     <a href="{{ route('front.products.show',$item->product->id )}}">
-                                        {{ $item->product_name }}
+                                        {{ $item->product->name }}
                                     </a>
                                     <br>
                                 </td>
 
                                 <td width="100%">
                                     <div class="text-right">
-                                        <span class="font-weight-bold amount"><x-currency :amount="$item->price" /> </span>
+                                        <span class="font-weight-bold amount"><x-currency :amount="$item->product->price" /> </span>
                                         <br>
                                         <span class="word-nobreak">Qty: {{$item->quantity }}</span>
                                     </div>
@@ -183,14 +183,14 @@
                             <input value="" name="delivery_man_id" hidden="">
                             <textarea name="message" class="form-control" required=""></textarea>
                             <br>
-                            <button class="btn btn--primary" style="color: white;">Send</button>
+                            <button class="btn btn--primary" style="color: white;">{{ __('Send')}}</button>
                         </form>
                     </div>
                     <div class="card-footer">
                         <a href="https://6valley.6amtech.com/chat/delivery-man" class="btn btn--primary mx-1">
-                            Go to Chatbox
+                            {{ __('Go to Chatbox')}}
                         </a>
-                        <button type="button" class="btn btn-secondary pull-right" data-dismiss="modal">Close
+                        <button type="button" class="btn btn-secondary pull-right" data-dismiss="modal">{{ __('Close')}}
                         </button>
                     </div>
                 </div>
@@ -202,72 +202,20 @@
                     <tbody class="totals">
                         <tr>
                             <td>
-                                <div class="text-left"><span class="product-qty ">Item</span></div>
+                                <div class="text-left"><span class="product-qty ">{{ __('Item')}}</span></div>
                             </td>
                             <td>
-                                <div class="text-right">
+                                 <div class="text-right">
                                     <span>{{ $items }}</span>
                                 </div>
                             </td>
                         </tr>
-                        <tr>
-                            <td>
-                                <div class="text-left"><span class="product-qty ">Subtotal</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="text-right">
-                                    <span>$500.0</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-left"><span class="product-qty ">Tax fee</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="text-right">
-                                    <span>$25.0</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-left"><span class="product-qty ">Shipping Fee</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="text-right">
-                                    <span>$100.0</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-left"><span class="product-qty ">Discount On product</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="text-right">
-                                    <span>- $0.0</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-left"><span class="product-qty ">Coupon Discount</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="text-right">
-                                    <span>- $0.0</span>
-                                </div>
-                            </td>
-                        </tr>
+        
+            
+            
                         <tr class="border-top border-bottom">
                             <td>
-                                <div class="text-left"><span class="font-weight-bold">Total</span>
+                                <div class="text-left"><span class="font-weight-bold">{{ __('Total')}}</span>
                                 </div>
                             </td>
                             <td>
@@ -282,13 +230,9 @@
         <div class="justify-content mt-4 for-mobile-glaxy __gap-6px flex-nowrap">
             <a href="{{ route('front.orders.edit',$order->id) }}"
                 class="btn btn--primary for-glaxy-mobile w-50">
-                Generate invoice
+                {{ __('Generate invoice')}}
             </a>
-            <a class="btn btn-secondary text-white w-49" type="button" style="width: 47%"
-                href="https://6valley.6amtech.com/track-order/result?order_id=100185&amp;from_order_details=1">
-                Track Order
-            </a>
-        </div>
+         </div>
     </section>
 
 

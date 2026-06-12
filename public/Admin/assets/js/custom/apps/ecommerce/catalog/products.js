@@ -46,7 +46,7 @@ var KTAppEcommerceProducts = function () {
         });
     }
 
-    // Delete cateogry
+    // Delete product
     var handleDeleteRows = () => {
         // Select all delete buttons
         const deleteButtons = table.querySelectorAll('[data-kt-ecommerce-product-filter="delete_row"]');
@@ -61,6 +61,7 @@ var KTAppEcommerceProducts = function () {
 
                 // Get category name
                 const productName = parent.querySelector('[data-kt-ecommerce-product-filter="product_name"]').innerText;
+                const form = d.closest('form');
 
                 // SweetAlert2 pop up --- official docs reference: https://sweetalert2.github.io/
                 Swal.fire({
@@ -76,6 +77,11 @@ var KTAppEcommerceProducts = function () {
                     }
                 }).then(function (result) {
                     if (result.value) {
+                        if (form) {
+                            form.submit();
+                            return;
+                        }
+
                         Swal.fire({
                             text: "You have deleted " + productName + "!.",
                             icon: "success",
@@ -85,7 +91,7 @@ var KTAppEcommerceProducts = function () {
                                 confirmButton: "btn fw-bold btn-primary",
                             }
                         }).then(function () {
-                            // Remove current row
+                            // Remove current row (fallback when no form exists)
                             datatable.row($(parent)).remove().draw();
                         });
                     } else if (result.dismiss === 'cancel') {

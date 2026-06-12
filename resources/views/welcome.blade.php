@@ -47,6 +47,22 @@
     <meta property="og:description" content="abc">
     <meta property="twitter:url" content="https://6valley.6amtech.com/product/test-3-ibgkHB">
     <link rel="stylesheet" href="https://6valley.6amtech.com/public/assets/front-end/css/product-details.css" />
+           <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Custom Google font-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="{{asset('passets/css/styles.css')}}" rel="stylesheet" />
+        <head>
+  <!-- إضافة رابط CDN لخط Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+
     <style>
         .btn-number:hover {
             color: #f58300;
@@ -2210,9 +2226,7 @@
                 <div>
                     <a href="https://6valley.6amtech.com/about-us">
                         <div class="text-center">
-                            <img class="size-60"
-                                src="https://6valley.6amtech.com/public/assets/front-end/png/about company.png"
-                                alt="">
+
                         </div>
                         <div class="text-center">
                             <p class="m-0">
@@ -2446,7 +2460,8 @@
                             <span class="social-media ">
                                 <a class="social-btn text-white sb-light sb-twitter mr-2 mb-2" target="_blank"
                                     href="https://www.twitter.com/">
-                                    <i class="fa fa-twitter" aria-hidden="true"></i>
+                                    <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+                                    <i class=""></i>
                                 </a>
                             </span>
                             <span class="social-media ">
@@ -2470,7 +2485,7 @@
                             <span class="social-media ">
                                 <a class="social-btn text-white sb-light sb-instagram mr-2 mb-2" target="_blank"
                                     href="https://www.instagram.com/">
-                                    <i class="fa fa-instagram" aria-hidden="true"></i>
+                                    <i class="fas fa-instagram" aria-hidden="true"></i>
                                 </a>
                             </span>
                             <span class="social-media ">

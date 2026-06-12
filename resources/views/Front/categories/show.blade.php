@@ -22,25 +22,25 @@
 
                         <div class="text-center">
                             <div class="__cate-side-title border-bottom">
-                                <span class="widget-title font-semibold">Filter </span>
+                                <span class="widget-title font-semibold">{{ __('Filter')}} </span>
                             </div>
                             <div class="__p-25-10 w-100 pt-4">
                                 <label class="w-100 opacity-75 text-nowrap for-shoting d-block mb-0" for="sorting"
                                     style="padding-right: 0">
                                     <select class="form-control custom-select" id="searchByFilterValue">
-                                        <option selected disabled>Choose</option>
+                                        <option selected disabled>{{ __('Choose')}}</option>
                                         <option
                                             value="https://6valley.6amtech.com/products?id=27&amp;data_from=best-selling&amp;page=1">
-                                            Best Selling Products</option>
+                                            {{ __('Best Selling Products')}}</option>
                                         <option
                                             value="https://6valley.6amtech.com/products?id=27&amp;data_from=top-rated&amp;page=1">
-                                            Top rated</option>
+                                            {{ __('Top rated')}}</option>
                                         <option
                                             value="https://6valley.6amtech.com/products?id=27&amp;data_from=most-favorite&amp;page=1">
-                                            Most favorite</option>
+                                            {{ __('Most favorite')}}</option>
                                         <option
                                             value="https://6valley.6amtech.com/products?id=27&amp;data_from=featured_deal&amp;page=1">
-                                            Featured deal</option>
+                                            {{ __('Featured deal')}}</option>
                                     </select>
                                 </label>
                             </div>
@@ -50,7 +50,7 @@
 
                         <div class="text-center">
                             <div class="__cate-side-title border-top border-bottom">
-                                <span class="widget-title font-semibold">Price </span>
+                                <span class="widget-title font-semibold">{{ __('Price')}} </span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center __cate-side-price">
                                 <div class="__w-35p">
@@ -60,7 +60,7 @@
                                         placeholder="Min">
                                 </div>
                                 <div class="__w-10p">
-                                    <p class="m-0">To</p>
+                                    <p class="m-0">{{ __('To')}}</p>
                                 </div>
                                 <div class="__w-35p">
                                     <input value="100" min="100" max="1000000"
@@ -287,7 +287,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -310,7 +310,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -333,7 +333,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -356,7 +356,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -379,7 +379,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -402,7 +402,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -425,7 +425,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                                 +
@@ -497,7 +497,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                                 +
@@ -559,7 +559,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                                 +
@@ -627,7 +627,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -650,7 +650,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -673,7 +673,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -696,7 +696,7 @@
                                                         $(this).find('.pull-right').text('+')
                                                     }else {$(this).find('.pull-right').addClass('active');
                                                         $(this).find('.pull-right').text('-')}
-        
+
                                                         ">
                                             <strong class="pull-right for-brand-hover">
                                             </strong>
@@ -717,7 +717,7 @@
                         <i class="tio-filter"></i>
                     </div>
                     <h1 class="max-sm-order-1">
-                        <label id="price-filter-count"> {{ $category->products->count() }} Items found </label>
+                        <label id="price-filter-count"> {{ $category->products->count() }} {{ __('Items found')}} </label>
                     </h1>
                     <div class="d-flex align-items-center ml-auto">
                         <div class="w-100">
@@ -728,11 +728,11 @@
                                         <span>Sort by</span>
                                     </label>
                                     <select class="__inline-44" onchange="filter(this.value)">
-                                        <option value="latest">Latest</option>
-                                        <option value="low-high">Low to High Price </option>
-                                        <option value="high-low">High to Low Price</option>
-                                        <option value="a-z">A to Z Order</option>
-                                        <option value="z-a">Z to A Order</option>
+                                        <option value="latest">{{ __('Latest')}}</option>
+                                        <option value="low-high">{{ __('Low to High Price')}} </option>
+                                        <option value="high-low">{{ __('High to Low Price')}}</option>
+                                        <option value="a-z">{{ __('A to Z Order')}}</option>
+                                        <option value="z-a">{{ __('Z to A Order')}}</option>
                                     </select>
                                 </div>
                             </form>
@@ -793,7 +793,7 @@
                                         style="margin-top:0px;padding-top:5px;padding-bottom:5px;padding-left:10px;padding-right:10px;"
                                         href="javascript:" onclick="quickView('38')">
                                         <i class="czi-eye align-middle mr-1"></i>
-                                        Quick View
+                                        {{ __('Quick View')}}
                                     </a>
                                 </div>
                             </div>
@@ -801,7 +801,7 @@
                     </div>
                     @endforeach
 
- 
+
                     <div class="col-12">
                         <nav class="d-flex justify-content-between pt-2" aria-label="Page navigation"
                             id="paginator-ajax">

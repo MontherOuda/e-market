@@ -21,7 +21,7 @@ class AuthAdmin
             }
         }
     
-        return redirect('admin/login');
+        return redirect('/login');
 
         return $next($request);
     }

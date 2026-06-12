@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Http\Requests\UpdateCustomerRequest;
+use App\Models\Category;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class CustomerController extends Controller
@@ -16,6 +18,8 @@ class CustomerController extends Controller
      */
     public function index()
     {
+        // Gate::authorize('customers.index');
+
         $customers = User::where('type','user')->get();
         return view('Admin.customers.index',[
             'customers' => $customers,
@@ -27,7 +31,7 @@ class CustomerController extends Controller
      */
     public function create()
     {
-        //
+        Gate::authorize('customers.create');
     }
 
     /**
@@ -35,7 +39,7 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Gate::authorize('customers.create');
     }
 
     /**
@@ -43,6 +47,8 @@ class CustomerController extends Controller
      */
     public function show(string $id)
     {
+        // Gate::authorize('customers.view');
+
         $customer = User::findOrFail($id);
         $order = Order::where('user_id','=',$customer->id)->first();
         $orders = Order::where('user_id','=',$customer->id)->get();
@@ -58,7 +64,7 @@ class CustomerController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        Gate::authorize('customers.update');
     }
 
     /**
@@ -66,21 +72,25 @@ class CustomerController extends Controller
      */
     public function update(UpdateCustomerRequest $request, string $id)
     {
+        // Gate::authorize('customers.update');
+
         $user = User::findOrFail($id);
-        
+
         $user->name = $request->name;
         $user->email = $request->email;
         $user->phone = $request->phone;
 
 
         $old_image = $user->image;
+        $user->image_pos_x = (int) $request->input('image_pos_x', 50);
+        $user->image_pos_y = (int) $request->input('image_pos_y', 50);
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $image_name = time() . '_image_' . $user->name . '.' . $file->getClientOriginalExtension();
             $file->storeAs("users", $image_name , ['disk' => 'public']);
             $user->image = "users/" . $image_name;
-            if ($user->image !== $old_image) {
+            if ($user->image !== $old_image && !empty($old_image)) {
                 Storage::disk('public')->delete($old_image);
             }
         }
@@ -95,6 +105,14 @@ class CustomerController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        // Gate::authorize('customers.delete');
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        // Storage::disk('public')->delete($user->image);
+
+        return redirect()->route('customers.index')
+            ->with('success', 'deleted customers Successfully!');
+
     }
 }

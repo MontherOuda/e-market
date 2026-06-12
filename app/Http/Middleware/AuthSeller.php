@@ -19,7 +19,7 @@ class AuthSeller
             return $next($request);
         }
     
-        return redirect('admin/login');
+        return redirect('/login');
 
         return $next($request);
     }

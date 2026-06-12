@@ -11,63 +11,33 @@
                     <div>
 
                         <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/account-oder ">My order</a>
+                            <a class="" href="{{ route('front.orders.index') }}">{{ __('My order')}}</a>
                         </div>
                     </div>
                     <div>
 
                         <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/wallet ">My wallet </a>
+                            <a class="" href="{{ route('front.wishlist.index') }}">{{ __('Wish List')}} </a>
                         </div>
                     </div>
-                    <div>
+
+
+
+
+                     <div>
 
                         <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/loyalty ">My loyalty point</a>
-                        </div>
-                    </div>
-                    <div>
-
-                        <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/track-order ">Track your order</a>
-                        </div>
-                    </div>
-                    <div>
-
-                        <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/wishlists"> Wish List </a>
-                        </div>
-                    </div>
-                    <div>
-
-                        <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/chat/seller">Chat with seller</a>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/chat/delivery-man">Chat with
-                                delivery-man</a>
-                        </div>
-                    </div>
-                    <div>
-
-                        <div class="widget-title">
-                            <a class="active-menu" href="https://6valley.6amtech.com/user-account">
-                                Profile Info
+                            <a class="active-menu" href="#">
+                                {{ __('Profile Info')}}
                             </a>
                         </div>
                     </div>
+
+
                     <div>
 
                         <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/account-address">Address </a>
-                        </div>
-                    </div>
-                    <div>
-
-                        <div class="widget-title">
-                            <a class="" href="https://6valley.6amtech.com/account-tickets">Support Ticket</a>
+                            <a class="" href="{{ route('front.tickets.index') }}">{{ __('Support Ticket')}}</a>
                         </div>
                     </div>
                 </div>

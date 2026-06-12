@@ -27,6 +27,8 @@ class StoreProductRequest extends FormRequest
             'category_id' => 'required|exists:categories,id',
             'image' => 'image', 
             'price' => 'numeric|min:0',
+            'image_pos_x' => ['nullable', 'integer', 'between:0,100'],
+            'image_pos_y' => ['nullable', 'integer', 'between:0,100'],
  
          ];
     }

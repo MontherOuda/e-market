@@ -19,7 +19,7 @@ class Store extends Model
             return asset('storage/' . $this->logo_image);
         }
 
-        return asset('images/default-image.jpg');
+        return asset('Admin/assets/media/svg/files/blank-image.svg');
     }
 
     public function getCoverPathAttribute()
@@ -31,7 +31,7 @@ class Store extends Model
             return asset('storage/' . $this->cover_image);
         }
 
-        return asset('images/default-image.jpg');
+        return asset('Admin/assets/media/svg/files/blank-image.svg');
     }
 
     public function products()
