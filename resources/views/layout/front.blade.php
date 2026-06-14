@@ -927,49 +927,108 @@
     <div class="__inline-9 rtl">
         <div class="d-flex justify-content-center text-center text-md-left mt-3"
             style="background: #3b71de10;padding:20px;">
-            <div class="col-md-3 d-flex justify-content-center">
+            <div class="col-md-4 d-flex justify-content-center">
                 <div>
-                    <a href="#">
-                        <div class="text-center">
-                       <i class="fas fa-info-circle "  style="font-size: 30px;"></i>
+                    <a href="#" class="footer-link-box">
+                        <div class="footer-icon-wrapper">
+                            <i class="fas fa-info-circle"></i>
                         </div>
-                        <div class="text-center">
-                            <p class="m-0">
-                                {{ __('About Company')}}
-                            </p>
+                        <div class="footer-text">
+                            <h6>{{ __('About Company')}}</h6>
+                            <p class="text-muted">{{ __('Learn more about us')}}</p>
                         </div>
                     </a>
                 </div>
             </div>
-            <div class="col-md-3 d-flex justify-content-center">
+            <div class="col-md-4 d-flex justify-content-center">
                 <div>
-                    <a href="#">
-                        <div class="text-center">
-                         <i class="fa-solid fa-phone"  style="font-size: 30px;"></i>
+                    <a href="#" class="footer-link-box">
+                        <div class="footer-icon-wrapper">
+                            <i class="fa-solid fa-phone"></i>
                         </div>
-                        <div class="text-center">
-                            <p class="m-0">
-                                {{ __('Contact Us')}}
-                            </p>
+                        <div class="footer-text">
+                            <h6>{{ __('Contact Us')}}</h6>
+                            <p class="text-muted">{{ __('Get in touch with us')}}</p>
                         </div>
                     </a>
                 </div>
             </div>
-            <div class="col-md-3 d-flex justify-content-center">
+            <div class="col-md-4 d-flex justify-content-center">
                 <div>
-                    <a href="{{ route('directions')}}">
-                        <div class="text-center">
-                       <i class="fas fa-directions"  style="font-size: 30px;"></i>
+                    <a href="{{ route('directions')}}" class="footer-link-box">
+                        <div class="footer-icon-wrapper">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="footer-text">
+                            <h6>{{ __('Directions')}}</h6>
+                            <p class="text-muted">{{ __('Visit our location')}}</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
 
-                        </div>
-                        <div class="text-center">
-                            <p class="m-0">
-                                {{ __('Directions')}}
-                            </p>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <style>
+                .footer-link-box {
+                    display: block;
+                    text-decoration: none;
+                    color: inherit;
+                    padding: 25px 20px;
+                    border-radius: 12px;
+                    background: #f8f9fa;
+                    border: 2px solid transparent;
+                    transition: all 0.3s ease;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                .footer-link-box:hover {
+                    background: linear-gradient(135deg, #3b71de15 0%, #3b71de25 100%);
+                    border-color: #3b71de;
+                    transform: translateY(-5px);
+                    box-shadow: 0 8px 24px rgba(59, 113, 222, 0.15);
+                }
+
+                .footer-icon-wrapper {
+                    font-size: 40px;
+                    color: #3b71de;
+                    margin-bottom: 15px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    transition: transform 0.3s ease;
+                }
+
+                .footer-link-box:hover .footer-icon-wrapper {
+                    transform: scale(1.15) rotate(5deg);
+                }
+
+                .footer-text h6 {
+                    font-size: 16px;
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                    color: #2c3e50;
+                }
+
+                .footer-text p {
+                    font-size: 13px;
+                    margin: 0;
+                    color: #7f8c8d;
+                }
+
+                @media (max-width: 768px) {
+                    .footer-link-box {
+                        padding: 20px 15px;
+                    }
+
+                    .footer-icon-wrapper {
+                        font-size: 35px;
+                    }
+
+                    .footer-text h6 {
+                        font-size: 15px;
+                    }
+                }
+            </style>
         </div>
         <footer class="page-footer font-small mdb-color rtl">
 

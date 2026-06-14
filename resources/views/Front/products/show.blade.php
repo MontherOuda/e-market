@@ -796,66 +796,95 @@
     </script>
 
 <script>
-    // Get the initial quantity value from the input field
     var quantityInput = document.getElementById('quantity');
     var quantity = parseInt(quantityInput.value);
-
-    // Get the price value from the Laravel variable
-    var price = {{ $product->price }}; // Assuming $price is the Laravel variable containing the price value
-
-    // Calculate the total price based on the initial quantity
+    var price = {{ $product->price }};
     var totalPrice = quantity * price;
 
-    // Update the content of the <span> element with the initial total price
-    document.getElementById('totalPrice').textContent = totalPrice.toFixed(2); // Assuming you want to display the price with 2 decimal places
+    document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
 
-    // Add an event listener to detect changes in the quantity input field
-    quantityInput.addEventListener('change', function() {
-        // Update the quantity value
-        quantity = parseInt(this.value);
+    function updateQuantityUI() {
+        quantity = parseInt(quantityInput.value);
+        const minusBtn = document.querySelector('button[data-type="minus"]');
+        const plusBtn = document.querySelector('button[data-type="plus"]');
 
-        // Recalculate the total price
+        if (quantity <= 1) {
+            quantityInput.value = 1;
+            minusBtn.disabled = true;
+        } else {
+            minusBtn.disabled = false;
+        }
+
         totalPrice = quantity * price;
-
-        // Update the content of the <span> element with the new total price
         document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+    }
+
+    document.querySelectorAll('button[data-type]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let type = this.getAttribute('data-type');
+            let currentValue = parseInt(quantityInput.value);
+
+            if (type === 'plus') {
+                quantityInput.value = currentValue + 1;
+            } else if (type === 'minus' && currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+
+            updateQuantityUI();
+        });
     });
+
+    quantityInput.addEventListener('change', updateQuantityUI);
+    updateQuantityUI();
 </script>
 
 <script>
  function wishlistButton($id) {
+        const button = document.getElementById('wishlistButton');
+        const heartIcon = button.querySelector('i');
+        const countElement = document.getElementById('wishlistCount');
+        const navCountElement = document.getElementById('navWishlistCount');
 
- 
-         // Make an Axios POST request to the wishlist route
-        axios.get(`/front/wishlist/${$id}`) 
+        axios.get(`/front/wishlist/${$id}`)
             .then(function(response) {
-                // Toggle the heart icon based on the response
-                
-                Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.data.data ,
-                            toast: true,
-                            position: 'top-end',
-                            showConfirmButton: false,
-                            timer: 3000,
-                });
+                let currentCount = parseInt(countElement.textContent);
+                let navCurrentCount = parseInt(navCountElement?.textContent || 0);
 
+                if (heartIcon.classList.contains('fa-regular')) {
+                    heartIcon.classList.remove('fa-regular');
+                    heartIcon.classList.add('fa-solid');
+                    countElement.textContent = currentCount + 1;
+                    if (navCountElement) navCountElement.textContent = navCurrentCount + 1;
+                    message = 'تمت الإضافة إلى قائمة الرغبات';
+                } else {
+                    heartIcon.classList.remove('fa-solid');
+                    heartIcon.classList.add('fa-regular');
+                    countElement.textContent = currentCount - 1;
+                    if (navCountElement) navCountElement.textContent = navCurrentCount - 1;
+                    message = 'تم الحذف من قائمة الرغبات';
+                }
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'نجح',
+                    text: message,
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                });
              })
             .catch(function(error) {
-                console.log(error);
-
                 Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'added into wishlist Is Failed',
-                            toast: true,
-                            position: 'top-end',
-                            showConfirmButton: false,
-                            timer: 3000,
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: 'فشل العملية',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
                 });
             });
-
     };
 </script>
 
