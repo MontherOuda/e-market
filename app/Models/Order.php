@@ -11,7 +11,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'tax', 'discount', 'total',
+        'user_id', 'store_id', 'tax', 'discount', 'total',
         'billing_firstname',
         'billing_lastname',
         'billing_email',
@@ -63,7 +63,12 @@ class Order extends Model
 
     public function store()
     {
-        return $this->belongsTo(Store::class);
+        return $this->belongsTo(Store::class, 'store_id', 'id');
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(OrderAddress::class, 'order_id', 'id');
     }
 
 

@@ -19,7 +19,7 @@ class CheckoutController extends Controller
 {
     public function create()
     {
-        $cart = Cart::where('cookie_id','=', $this->getCookieId())->get();
+        $cart = Cart::with('product')->where('cookie_id','=', $this->getCookieId())->get();
         $total =  $cart->sum(function($item) {
             return $item->quantity * $item->product->price  ;
         });
@@ -34,11 +34,6 @@ class CheckoutController extends Controller
 
     public function store(Request $request)
     {
-
- 
-
-
-
         $request->validate([
             'billing_firstname' => 'required',
             'billing_lastname' => 'required',
@@ -50,7 +45,23 @@ class CheckoutController extends Controller
             'billing_country' => 'required',
         ]);
 
-        $cart = Cart::where('cookie_id','=', $this->getCookieId())->get();
+        $cookieId = $this->getCookieId();
+        $cart = Cart::with('product')->where('cookie_id','=', $cookieId)->get();
+
+        if ($cart->isEmpty()) {
+            return Redirect::route('front.cart')->with('error', 'Your cart is empty.');
+        }
+
+        if ($cart->contains(fn ($item) => ! $item->product)) {
+            return Redirect::route('front.cart')->with('error', 'One of the products in your cart is no longer available.');
+        }
+
+        $storeIds = $cart->pluck('product.store_id')->filter()->unique()->values();
+
+        if ($storeIds->count() !== 1) {
+            return Redirect::route('front.cart')->with('error', 'Please checkout products from one store at a time.');
+        }
+
         $total =  $cart->sum(function($item) {
             return $item->quantity * $item->product->price  ;
         });
@@ -58,12 +69,33 @@ class CheckoutController extends Controller
 
         $request->merge([
             'user_id' => Auth::id(),
+            'store_id' => $storeIds->first(),
             'total' => $total,
         ]);
 
         DB::beginTransaction();
         try {
-            $order = Order::create($request->all());
+            $order = Order::create($request->only([
+                'user_id',
+                'store_id',
+                'total',
+                'billing_firstname',
+                'billing_lastname',
+                'billing_email',
+                'billing_phone',
+                'billing_address',
+                'billing_city',
+                'billing_postalcode',
+                'billing_country',
+                'shipping_firstname',
+                'shipping_lastname',
+                'shipping_email',
+                'shipping_phone',
+                'shipping_address',
+                'shipping_city',
+                'shipping_postalcode',
+                'shipping_country',
+            ]));
             foreach ($cart as $item) {
                 $order->items()->create([
                     'product_id' => $item->product_id,
@@ -73,7 +105,7 @@ class CheckoutController extends Controller
                 ]);
             }
 
-            Cart::where('cookie_id', $this->getCookieId())->delete();
+            Cart::where('cookie_id', $cookieId)->delete();
 
             DB::commit();
 
@@ -81,7 +113,7 @@ class CheckoutController extends Controller
             DB::rollBack();
             throw $e;
         }
-         return Redirect::route('orders.show', $order->id);
+         return Redirect::route('front.orders.show', $order->id);
         
     }
 

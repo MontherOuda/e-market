@@ -699,6 +699,11 @@
                                     </div>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    @if (in_array(Auth::user()->type, ['admin', 'seller']))
+                                        <a class="dropdown-item" href="{{ route('dashboards.index') }}">
+                                            {{ __('Dashboard')}}
+                                        </a>
+                                    @endif
                                     <a class="dropdown-item" href="{{ route('front.orders.index') }}"> {{ __('My order')}}
                                     </a>
                                     <a class="dropdown-item" href="{{ route('front.profiles.edit', Auth::id()) }}">
@@ -878,7 +883,7 @@
 
 
                             @auth
-                                @if (Auth::user()->type === 'admin')
+                                @if (in_array(Auth::user()->type, ['admin', 'seller']))
                                     <li class="nav-item dropdown ">
                                         <a class="nav-link" href="{{ route('dashboards.index') }}">{{ __('Dashboard')}}</a>
                                     </li>

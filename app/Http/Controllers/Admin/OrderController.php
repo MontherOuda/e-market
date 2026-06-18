@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Store;
 use App\Models\Order;
+use App\Models\Store;
 use Illuminate\Support\Facades\Auth;
 
 use App\Http\Requests\StoreOrderRequest;
@@ -20,14 +20,7 @@ class OrderController extends Controller
     {
         // Gate::authorize('orders.index');
 
-        if (Auth::user()->type == "seller") {
-            $seller = Auth::user();
-            $store = Store::where('user_id', $seller->id)->first();
-            $orders = Order::where('store_id',$store->id)->get();
-        }
-        if (Auth::user()->type == "admin") {
-            $orders = Order::all();
-        }
+        $orders = $this->ordersForCurrentUser()->get();
 
         return view('Admin.orders.index',[
             'orders' => $orders,
@@ -71,16 +64,10 @@ class OrderController extends Controller
     {
         // Gate::authorize('orders.update');
 
-        // if (Auth::user()->type == "seller") {
-        //     $seller = Auth::user();
-        //     $store = Store::where('user_id', $seller->id)->first();
-        //     $orders = Order::where('store_id',$store->id)->where('status',$status)->get();
-        // }
-        // if (Auth::user()->type == "admin") {
-            $orders = Order::where('status',$status)->get();
-        // }
+        $orders = $this->ordersForCurrentUser()
+            ->where('status', $status)
+            ->get();
 
-        // $orders = Order::where('status',$status)->get();
         return view('Admin.orders.index',[
             'orders' => $orders,
         ]);
@@ -100,5 +87,20 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         Gate::authorize('orders.delete');
+    }
+
+    private function ordersForCurrentUser()
+    {
+        if (Auth::user()->type === 'seller') {
+            $store = Store::where('user_id', Auth::id())->first();
+
+            return Order::query()->when(
+                $store,
+                fn ($query) => $query->where('store_id', $store->id),
+                fn ($query) => $query->whereRaw('1 = 0')
+            );
+        }
+
+        return Order::query();
     }
 }

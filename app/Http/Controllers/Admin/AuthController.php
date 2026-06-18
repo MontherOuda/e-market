@@ -91,6 +91,8 @@ class AuthController extends Controller
     {
         Auth::guard('user')->logout();
         $request->session()->invalidate();
-        return redirect('en/login');
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 }
